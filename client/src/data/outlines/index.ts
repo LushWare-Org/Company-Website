@@ -1,4 +1,5 @@
 import { commercialMepOutline } from './commercialMep'
+import { aiCrmOutline } from './crm'
 import { logisticsOutline, manufacturingOutline, oeeOutline, predictiveMaintenanceOutline, warehouseOutline } from './industrial'
 import { aiAgentsOutline, bpmOutline, customSoftwareOutline, mobileAppsOutline, websitesOutline } from './smb'
 import { tourismOutline, travelAgencyOutline } from './tourism'
@@ -18,6 +19,7 @@ export const OUTLINES: PageOutline[] = [
   tourismOutline,
   travelAgencyOutline,
   customSoftwareOutline,
+  aiCrmOutline,
   aiAgentsOutline,
   bpmOutline,
   websitesOutline,

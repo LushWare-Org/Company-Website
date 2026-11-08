@@ -6,7 +6,7 @@ const content: LandingContent = {
   title: { lead: "Custom Software Development", highlight: "for Small & Mid-Sized", tail: "Businesses." },
   intro:
     "A dedicated offshore development team for CRMs, internal tools, customer portals, mobile apps and AI automation — scoped with you, built in short demoable increments, and run for you after launch.",
-  tags: ["Custom CRM", "Web Applications", "Mobile Apps", "AI Agents & Automation", "Dedicated Team"],
+  tags: ["AI-Powered CRM Optimization", "Web Applications", "Mobile Apps", "AI Agents & Automation", "Dedicated Team"],
   image: { src: "/hero4/crmnew2.jpg", alt: "Custom CRM and business software dashboard built for a growing company" },
   capabilities: {
     heading: "Software built around",
@@ -15,9 +15,9 @@ const content: LandingContent = {
       "From a single internal tool to a full platform, we design, build, host and support the software your business runs on.",
     items: [
       {
-        title: "Custom CRM Development",
-        desc: "A CRM shaped around your sales and service process.",
-        points: ["Pipelines, quotes and follow-ups", "Customer portals", "Email, WhatsApp and SMS automation", "Reporting your team actually uses"],
+        title: "AI-Powered CRM Optimization",
+        desc: "AI agents inside Salesforce, HubSpot, Zoho CRM or Pipedrive, or a custom CRM when off-the-shelf does not fit.",
+        points: ["Lead scoring, qualification and follow-ups", "Churn prediction and retention campaigns", "WhatsApp, email and payment integrations", "Sales forecasting and performance dashboards"],
       },
       {
         title: "Web Applications & Portals",

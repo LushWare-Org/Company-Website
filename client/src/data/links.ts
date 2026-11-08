@@ -13,6 +13,7 @@ export const PAGE_LINKS = {
   '/industries/tourism-hospitality': { name: 'Tourism & Hospitality Software', desc: 'Booking, travel CRM and operations for tour operators, DMCs and hotels.' },
   '/solutions/travel-agency-software': { name: 'Travel Agency Software', desc: 'Automatic quotes, itineraries, bookings and B2B agent portals.' },
   '/custom-software-development': { name: 'Custom Software Development', desc: 'CRMs, portals, internal tools and apps for growing businesses.' },
+  '/solutions/ai-crm-optimization': { name: 'AI-Powered CRM Optimization', desc: 'AI lead scoring, follow-ups and churn prediction inside Salesforce, HubSpot, Zoho or Pipedrive.' },
   '/solutions/ai-agents': { name: 'AI Agents & Chatbots', desc: 'AI that answers customers, qualifies leads and handles repetitive work.' },
   '/solutions/bpm': { name: 'Business Process Management', desc: 'Approval flows, request forms and process analytics.' },
   '/solutions/websites': { name: 'Business & Corporate Websites', desc: 'Fast, SEO-ready websites built to bring in inquiries.' },

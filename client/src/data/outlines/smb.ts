@@ -24,7 +24,7 @@ export const customSoftwareOutline: PageOutline = {
     heading: 'What we build, in plain terms',
     intro: 'No jargon: these are the systems growing businesses ask us for most.',
     items: [
-      { term: 'Custom CRM', feature: 'Your sales pipeline, customer records and follow-ups, shaped around how you actually sell.' },
+      { term: 'CRM & AI automation', feature: 'Your existing CRM connected to WhatsApp, email and payments, with AI that qualifies leads and follows up, or a custom CRM when off-the-shelf does not fit.' },
       { term: 'Internal tools & admin panels', feature: 'Replace the spreadsheet: approvals, scheduling, stock, job tracking or whatever your team runs on.' },
       { term: 'Customer portals', feature: 'Let clients log in to see orders, documents, invoices and support tickets.' },
       { term: 'Web & mobile apps', feature: 'iOS, Android and web apps for customers, staff or field teams.' },
@@ -81,6 +81,7 @@ export const customSoftwareOutline: PageOutline = {
     ],
   },
   related: [
+    '/solutions/ai-crm-optimization',
     '/solutions/ai-agents',
     '/solutions/bpm',
     '/solutions/websites',
@@ -172,6 +173,7 @@ export const aiAgentsOutline: PageOutline = {
     ],
   ),
   related: [
+    '/solutions/ai-crm-optimization',
     '/custom-software-development',
     '/solutions/bpm',
     '/industries/tourism-hospitality',

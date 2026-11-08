@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import InquiryForm from "@/components/InquiryForm";
 import type { MarketRelated } from "@/components/MarketFitSection";
@@ -13,12 +13,17 @@ export type LandingContent = {
   tags: string[];
   image: { src: string; alt: string };
   capabilities: {
+    /** Section badge; default "What We Build". */
+    badge?: string;
     heading: string;
     highlight: string;
     intro: string;
     items: { title: string; desc: string; points: string[] }[];
   };
   marketRelated?: MarketRelated;
+  /** Extra page-specific sections rendered right before / after the capabilities grid. */
+  beforeCapabilities?: ReactNode;
+  afterCapabilities?: ReactNode;
   /** Standard SEO outline: who it's for, problems, features, proof, guide, FAQ, CTA. */
   outline: PageOutline;
 };
@@ -38,7 +43,7 @@ const steps = [
   },
 ];
 
-const Check = ({ className = "text-emerald-600" }: { className?: string }) => (
+export const Check = ({ className = "text-emerald-600" }: { className?: string }) => (
   <svg
     className={`w-4 h-4 mt-0.5 shrink-0 ${className}`}
     viewBox="0 0 24 24"
@@ -59,7 +64,7 @@ const Arrow = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-const Badge = ({ children }: { children: React.ReactNode }) => (
+export const Badge = ({ children }: { children: ReactNode }) => (
   <div className="flex items-center justify-center gap-3 mb-6">
     <div className="h-px w-8 bg-emerald-600" />
     <span className="px-3 py-1 border border-emerald-600 text-[10px] font-bold tracking-[0.22em] text-emerald-700 uppercase">
@@ -157,10 +162,12 @@ export default function IndustryLanding({ content: c }: { content: LandingConten
         {/* ── PROBLEMS, IN THEIR WORDS ─────────────── */}
         <OutlineProblems outline={c.outline} />
 
+        {c.beforeCapabilities}
+
         {/* ── CAPABILITIES ─────────────────────────── */}
         <div className="max-w-7xl mx-auto px-6 mb-20 md:mb-28">
           <div className="max-w-4xl mx-auto text-center mb-14">
-            <Badge>What We Build</Badge>
+            <Badge>{c.capabilities.badge ?? "What We Build"}</Badge>
             <h2 className="il-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-slate-900 leading-[1.05] mb-5">
               {c.capabilities.heading} <span className="text-emerald-600">{c.capabilities.highlight}</span>
             </h2>
@@ -190,6 +197,8 @@ export default function IndustryLanding({ content: c }: { content: LandingConten
             ))}
           </div>
         </div>
+
+        {c.afterCapabilities}
 
         {/* ── HOW WE WORK ──────────────────────────── */}
         <div className="max-w-7xl mx-auto px-6 mb-20 md:mb-28">

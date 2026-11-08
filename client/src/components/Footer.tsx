@@ -48,6 +48,7 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
       regions: MARKETS.smb.shortRegions,
       links: [
         "/custom-software-development",
+        "/solutions/ai-crm-optimization",
         "/solutions/ai-agents",
         "/solutions/bpm",
         "/solutions/websites",

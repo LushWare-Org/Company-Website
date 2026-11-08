@@ -8,6 +8,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Homepage from './pages/Homepage'
 import SolutionsPage from './pages/SolutionsPage'
 import AIAgents from './pages/solutions/AIAgents'
+import AICRMOptimization from './pages/solutions/AICRMOptimization'
 import BPM from './pages/solutions/BPM'
 import MobileApps from './pages/solutions/MobileApps'
 import Websites from './pages/solutions/Websites'
@@ -135,7 +136,7 @@ function App() {
           <Route path="/industries/commercial-mep" element={<Navigate to="/industries/commercial-hvac-mep" replace />} />
           <Route path="/industries/plumbing" element={<Navigate to="/industries/field-service" replace />} />
           <Route path="/industries/electrical" element={<Navigate to="/industries/field-service" replace />} />
-          <Route path="/solutions/crm" element={<Navigate to="/custom-software-development" replace />} />
+          <Route path="/solutions/crm" element={<Navigate to="/solutions/ai-crm-optimization" replace />} />
           <Route path="/industries/tourism-hospitality" element={<SolutionsPage />} />
           <Route path="/solutions/travel-agency-software" element={<TravelAgencySoftware />} />
           <Route path="/industries/field-service" element={<FieldService />} />
@@ -144,6 +145,7 @@ function App() {
           <Route path="/solutions/oee-monitoring" element={<OEEMonitoring />} />
           <Route path="/solutions/warehouse-management" element={<WarehouseManagement />} />
           <Route path="/custom-software-development" element={<CustomSoftwareDevelopment />} />
+          <Route path="/solutions/ai-crm-optimization" element={<AICRMOptimization />} />
           <Route path="/solutions/ai-agents" element={<AIAgents />} />
           <Route path="/solutions/bpm" element={<BPM />} />
           <Route path="/solutions/websites" element={<Websites />} />

@@ -24,7 +24,7 @@ export const REDIRECTS = [
   { from: '/industries/commercial-mep', to: '/industries/commercial-hvac-mep' },
   { from: '/industries/plumbing', to: '/industries/field-service' },
   { from: '/industries/electrical', to: '/industries/field-service' },
-  { from: '/solutions/crm', to: '/custom-software-development' },
+  { from: '/solutions/crm', to: '/solutions/ai-crm-optimization' },
 ]
 
 export const ORGANIZATION = {
@@ -44,6 +44,7 @@ export const ORGANIZATION = {
     'Android App Development',
     'Flutter',
     'React Native',
+    'AI-Powered CRM Optimization',
     'Custom CRM Development',
     'Web Application Development',
     'AI Agents',
@@ -219,6 +220,16 @@ export const ROUTES: RouteSeo[] = [
     market: 'smb',
     image: '/og/custom-software-development.jpg',
     priority: 0.9,
+  },
+  {
+    path: '/solutions/ai-crm-optimization',
+    title: 'AI-Powered CRM Optimization for Salesforce, HubSpot, Zoho & Pipedrive | LushWare',
+    description:
+      'AI-powered CRM optimization: we connect Salesforce, HubSpot, Zoho CRM or Pipedrive to WhatsApp, email and payments and add AI agents for lead scoring, follow-ups, churn prediction and forecasting.',
+    service: 'AI-Powered CRM Optimization',
+    market: 'smb',
+    breadcrumb: [customSoftware],
+    priority: 0.8,
   },
   {
     path: '/solutions/ai-agents',

@@ -19,38 +19,14 @@ type HeroSlide = {
   path: string;
   /** Image alt text; defaults to the slide title. */
   alt?: string;
+  /** Renders the homepage <h1> (exactly one slide); the others use h2. */
+  h1?: boolean;
 };
 
-// The first slide carries the homepage <h1>, so it leads with the main service keyword.
+// Grouped like the Solutions menu: AI & Intelligence → Hardware & IoT → Software & Digital.
+// The homepage <h1> stays on the Custom Software slide (main service keyword) via `h1: true`.
 const heroSlides: HeroSlide[] = [
-  {
-    id: "10",
-    titleTop: "Custom",
-    titleHighlight: "Software",
-    titleOutline: "Development.",
-    description:
-      "Custom CRMs, web apps, portals and AI automation for growing businesses worldwide — built first, with no upfront payment.",
-    image: "/hero3/crm5.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
-    path: "/custom-software-development",
-    alt: "Custom CRM and business software dashboard built for a growing company",
-  },
-  {
-    id: "05",
-    titleTop: "Mobile",
-    titleHighlight: "App",
-    titleOutline: "Development.",
-    description:
-      "iOS and Android apps for your customers, staff and field teams, built in Flutter or React Native and connected to your systems.",
-    image: "/hero3/app.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
-    path: "/solutions/mobile-apps",
-    alt: "Business mobile app for iOS and Android on a smartphone",
-  },
+  // ── AI & Intelligence ──
   {
     id: "07",
     titleTop: "AI-Driven",
@@ -64,7 +40,6 @@ const heroSlides: HeroSlide[] = [
     titleSizeClass: "text-5xl md:text-7xl lg:text-[6.4rem]",
     path: "/solutions/ai-process-optimization",
   },
-
   {
     id: "08",
     titleTop: "Autonomous",
@@ -78,20 +53,20 @@ const heroSlides: HeroSlide[] = [
     titleSizeClass: "text-5xl md:text-7xl lg:text-[6.4rem]",
     path: "/solutions/autonomous-decision-intelligence",
   },
-  /*
   {
     id: "01",
-    titleTop: "Customer ",
-    titleHighlight: "Relationship",
-    titleOutline: "Management.",
+    titleTop: "AI-Powered",
+    titleHighlight: "CRM",
+    titleOutline: "Optimization.",
     description:
-      "Powerful CRM platforms designed to strengthen customer engagement, automate workflows, and scale relationships.",
+      "AI agents inside Salesforce, HubSpot, Zoho CRM and Pipedrive that qualify leads, follow up, prevent churn and forecast revenue.",
     image: "/hero3/crm5.jpg",
     maxWidthClass: "w-full px-4 sm:px-6  md:max-w-lg lg:max-w-lg",
     aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
     titleSizeClass: "text-5xl md:text-7xl lg:text-[6rem]",
+    path: "/solutions/ai-crm-optimization",
+    alt: "AI-powered CRM optimization dashboard",
   },
-  */
   {
     id: "02",
     titleTop: "AI Agents &",
@@ -104,6 +79,49 @@ const heroSlides: HeroSlide[] = [
     aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
     titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
     path: "/solutions/ai-agents"
+  },
+  // ── Hardware & IoT ──
+  {
+    id: "06",
+    titleTop: "IoT & Embedded",
+    titleHighlight: " Systems",
+    titleOutline: "Development.",
+    description:
+      "Connected devices and custom-built software that turn physical hardware into intelligent, data-driven systems.",
+    image: "/hero3/iot5.jpg",
+    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-lg",
+    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
+    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.1rem]",
+    path: "/solutions/iot-product-development"
+  },
+  {
+    id: "09",
+  titleTop: "Product",
+  titleHighlight: "Engineering",
+  titleOutline: "& Embedded Systems.",
+    description:
+      "From product design and PCB engineering to embedded systems and intelligent connected products.",
+    image: "/hero3/product-engineering.jpg",
+    maxWidthClass: "w-full px-4 lg:mt-16 mt-0 sm:px-6 md:max-w-lg lg:max-w-md",
+    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
+    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.1rem]",
+    path: "/solutions/product-engineering"
+  },
+  // ── Software & Digital ──
+  {
+    id: "10",
+    titleTop: "Custom",
+    titleHighlight: "Software",
+    titleOutline: "Development.",
+    description:
+      "Custom CRMs, web apps, portals and AI automation for growing businesses worldwide — built first, with no upfront payment.",
+    image: "/hero3/crm5.jpg",
+    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-md",
+    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
+    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
+    path: "/custom-software-development",
+    alt: "Custom CRM and business software dashboard built for a growing company",
+    h1: true,
   },
   {
     id: "03",
@@ -132,30 +150,18 @@ const heroSlides: HeroSlide[] = [
     path: "/solutions/websites"
   },
   {
-    id: "09",
-  titleTop: "Product",
-  titleHighlight: "Engineering",
-  titleOutline: "& Embedded Systems.",
-    description:
-      "From product design and PCB engineering to embedded systems and intelligent connected products.",
-    image: "/hero3/product-engineering.jpg",
-    maxWidthClass: "w-full px-4 lg:mt-16 mt-0 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.1rem]",
-    path: "/solutions/product-engineering"
-  },
-  {
-    id: "06",
-    titleTop: "IoT & Embedded",
-    titleHighlight: " Systems",
+    id: "05",
+    titleTop: "Mobile",
+    titleHighlight: "App",
     titleOutline: "Development.",
     description:
-      "Connected devices and custom-built software that turn physical hardware into intelligent, data-driven systems.",
-    image: "/hero3/iot5.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-lg",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.1rem]",
-    path: "/solutions/iot-product-development"
+      "iOS and Android apps for your customers, staff and field teams, built in Flutter or React Native and connected to your systems.",
+    image: "/hero3/app.jpg",
+    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-md",
+    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
+    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
+    path: "/solutions/mobile-apps",
+    alt: "Business mobile app for iOS and Android on a smartphone",
   },
 ];
 
@@ -183,9 +189,9 @@ export default function HeroSection() {
         }}
         className="h-full w-full hero-swiper"
       >
-        {heroSlides.map((slide, index) => {
-          // Only the first slide carries the page <h1>; the rest are h2.
-          const Heading = index === 0 ? "h1" : "h2";
+        {heroSlides.map((slide) => {
+          // Only the slide flagged `h1` carries the page <h1>; the rest are h2.
+          const Heading = slide.h1 ? "h1" : "h2";
           return (
           <SwiperSlide key={slide.id}>
             <div className="relative h-full w-full px-6 md:px-16 lg:px-20 flex flex-col justify-start lg:justify-center pt-20 sm:pt-24 md:pt-28 lg:pt-0 z-10 overflow-hidden">

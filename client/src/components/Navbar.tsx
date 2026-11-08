@@ -51,6 +51,13 @@ const icons = {
       <path d="M2 14h2M20 14h2M15 13v2M9 13v2" />
     </Icon>
   ),
+  users: (
+    <Icon>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6" />
+    </Icon>
+  ),
   workflow: (
     <Icon>
       <rect x="3" y="3" width="8" height="8" rx="2" />
@@ -162,6 +169,12 @@ const menus: Record<MenuKey, MegaMenu> = {
             to: "/solutions/autonomous-decision-intelligence",
             desc: "Governed systems that decide and act.",
             icon: icons.loop,
+          },
+          {
+            name: "AI-Powered CRM Optimization",
+            to: "/solutions/ai-crm-optimization",
+            desc: "AI agents inside Salesforce, HubSpot, Zoho and Pipedrive.",
+            icon: icons.users,
           },
           {
             name: "AI Agents & AI Chatbots",
