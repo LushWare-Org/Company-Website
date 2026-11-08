@@ -3,11 +3,13 @@ import { customSoftwareOutline } from "@/data/outlines/smb";
 
 const content: LandingContent = {
   eyebrow: "Custom Software Development",
-  title: { lead: "Custom Software Development", highlight: "for Small & Mid-Sized", tail: "Businesses." },
+  title: { lead: "Custom Software Development", highlight: "for Small & Mid-Sized Businesses" },
   intro:
     "A dedicated offshore development team for CRMs, internal tools, customer portals, mobile apps and AI automation — scoped with you, built in short demoable increments, and run for you after launch.",
   tags: ["AI-Powered CRM Optimization", "Web Applications", "Mobile Apps", "AI Agents & Automation", "Dedicated Team"],
   image: { src: "/hero4/crmnew2.jpg", alt: "Custom CRM and business software dashboard built for a growing company" },
+  heroLayout: "centered",
+  heroCta: "Scope Your Project",
   capabilities: {
     heading: "Software built around",
     highlight: "how you work.",

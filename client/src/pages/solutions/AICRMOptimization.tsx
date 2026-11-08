@@ -177,11 +177,13 @@ const afterCapabilities = (
 
 const content: LandingContent = {
   eyebrow: "AI-Powered CRM Optimization",
-  title: { lead: "AI-Powered", highlight: "CRM Optimization", tail: "& Business Automation." },
+  title: { lead: "AI-Powered CRM Optimization", highlight: "& Business Automation" },
   intro:
     "Turn Salesforce, HubSpot, Zoho CRM or Pipedrive into a revenue engine. We connect your CRM to WhatsApp, email and payments, then add AI agents that qualify leads, follow up, prevent churn and run the busywork.",
   tags: ["Salesforce", "HubSpot", "Zoho CRM", "Pipedrive", "AI Agents"],
-  image: { src: "/hero3/crm5.jpg", alt: "AI-powered CRM dashboard with lead scoring and sales pipeline analytics" },
+  image: { src: "/hero4/ai-crm-optimization.webp", alt: "Sales professional with a laptop surrounded by CRM contacts, a deal pipeline and sales growth analytics" },
+  heroLayout: "centered",
+  heroCta: "Book a CRM Audit",
   beforeCapabilities,
   capabilities: {
     badge: "AI & Agentic Modules",

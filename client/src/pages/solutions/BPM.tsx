@@ -46,11 +46,11 @@ const BPM: React.FC = () => {
         .bpm-card-sweep:hover::before { transform: translateX(0); }
       `}</style>
 
-      <section className="bpm-root w-full py-24 px-6 bg-white selection:bg-emerald-50">
-        <div className="max-w-7xl pt-6 md:pt-12 mx-auto">
+      <section className="bpm-root w-full pt-28 md:pt-32 pb-24 px-6 bg-white selection:bg-emerald-50">
+        <div className="max-w-7xl mx-auto">
 
           {/* ── HERO ─────────────────────────────────── */}
-          <div className="relative max-w-6xl mt-12 mx-auto text-center mb-16 md:mb-20">
+          <div className="relative max-w-6xl mx-auto text-center mb-16 md:mb-20">
             <div className="bpm-dotgrid absolute inset-0 -z-10 opacity-50 pointer-events-none" />
 
             <div className="bpm-fadeUp flex items-center justify-center gap-3 mb-7">

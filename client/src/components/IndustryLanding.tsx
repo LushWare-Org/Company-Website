@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import InquiryForm from "@/components/InquiryForm";
 import type { MarketRelated } from "@/components/MarketFitSection";
 import { OutlineClose, OutlineProblems, WhoItsFor } from "@/components/PageOutline";
@@ -12,6 +13,13 @@ export type LandingContent = {
   intro: string;
   tags: string[];
   image: { src: string; alt: string };
+  /**
+   * "split" (default): industry-page hero, text left and image right.
+   * "centered": service-page hero like AI Agents / BPM / Mobile Apps (centered H1, full-width banner image with a CTA).
+   */
+  heroLayout?: "split" | "centered";
+  /** Centered hero only: banner button label (links to /contact). Default "Book a Free Consultation". */
+  heroCta?: string;
   capabilities: {
     /** Section badge; default "What We Build". */
     badge?: string;
@@ -88,14 +96,75 @@ export default function IndustryLanding({ content: c }: { content: LandingConten
         .il-fadeUp:nth-child(2) { animation-delay: 0.1s; }
         .il-fadeUp:nth-child(3) { animation-delay: 0.2s; }
         .il-fadeUp:nth-child(4) { animation-delay: 0.3s; }
+        .il-dotgrid {
+          background-image: radial-gradient(circle, #d1fae5 1px, transparent 1px);
+          background-size: 28px 28px;
+        }
         @keyframes il-fadeUp {
           from { opacity: 0; transform: translateY(24px); }
           to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
 
-      <section className="il-root w-full py-16 md:py-32 bg-[#ffffff]">
+      <section
+        className={`il-root w-full bg-[#ffffff] ${c.heroLayout === "centered" ? "pt-28 md:pt-32 pb-16 md:pb-32" : "py-16 md:py-32"}`}
+      >
         {/* ── HERO ─────────────────────────────────── */}
+        {c.heroLayout === "centered" ? (
+          <div className="px-6 mb-4">
+            <div className="max-w-7xl mx-auto">
+              <div className="relative max-w-6xl mx-auto text-center mb-16">
+                <div className="il-dotgrid absolute inset-0 -z-10 opacity-50 pointer-events-none" />
+
+                <div className="il-fadeUp flex items-center justify-center gap-3 mb-7">
+                  <div className="h-px w-8 bg-emerald-600" />
+                  <div className="px-3 py-1 border border-emerald-600 text-[10px] font-bold text-emerald-700 uppercase tracking-[0.22em]">
+                    {c.eyebrow}
+                  </div>
+                  <div className="h-px w-8 bg-emerald-600" />
+                </div>
+
+                <h1 className="il-fadeUp il-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-slate-900 tracking-tight leading-[1.05] mb-7">
+                  {c.title.lead} <br />
+                  <span className="text-emerald-600">{c.title.highlight}</span>
+                  {c.title.tail && <> {c.title.tail}</>}
+                </h1>
+
+                <WhoItsFor text={c.outline.whoFor} className="il-fadeUp text-center" />
+
+                <p className="il-fadeUp text-lg sm:text-xl text-slate-500 font-light max-w-3xl mx-auto leading-relaxed">{c.intro}</p>
+              </div>
+
+              <div className="relative mb-10">
+                <div className="relative overflow-hidden h-[250px] sm:h-[420px] md:h-[500px] lg:h-[550px] xl:h-[600px] w-full">
+                  <img src={c.image.src} alt={c.image.alt} className="w-full h-full object-cover object-top" />
+
+                  <div className="absolute bottom-6 sm:bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 w-full px-4 sm:px-6 flex justify-center">
+                    <Link
+                      to="/contact"
+                      className="group relative rounded-sm border-2 border-emerald-600 cursor-pointer inline-flex items-center gap-2 sm:gap-3 md:gap-4 px-6 sm:px-8 md:px-10 lg:px-12 py-3 sm:py-4 md:py-5 bg-emerald-600 text-white font-bold text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] overflow-hidden transition-all duration-300 hover:shadow-[0_10px_40px_rgba(16,185,129,0.5)] hover:scale-105 active:scale-[0.98]"
+                    >
+                      <span className="relative z-20 transition-colors duration-300 group-hover:text-emerald-600 whitespace-nowrap">
+                        {c.heroCta ?? "Book a Free Consultation"}
+                      </span>
+                      <svg
+                        className="relative z-20 w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 transition-all duration-300 group-hover:translate-x-2 group-hover:text-emerald-600"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        aria-hidden="true"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                      <div className="absolute inset-0 bg-white translate-y-[101%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
         <div className="px-4 sm:px-8 lg:px-24 mb-20 md:mb-28">
           <div className="relative min-h-[80vh] bg-[#FAFAFA] flex items-center rounded-lg overflow-hidden py-12 lg:py-0">
             <div className="absolute top-0 right-0 w-1/3 h-full bg-emerald-600/[0.35] border-l border-slate-200/60 hidden lg:block" />
@@ -158,6 +227,7 @@ export default function IndustryLanding({ content: c }: { content: LandingConten
             </div>
           </div>
         </div>
+        )}
 
         {/* ── PROBLEMS, IN THEIR WORDS ─────────────── */}
         <OutlineProblems outline={c.outline} />
