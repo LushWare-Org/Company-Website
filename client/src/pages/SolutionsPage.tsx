@@ -11,37 +11,19 @@ type Solution = {
   subtitle: string;
   description: string;
   image?: string;
+  /** External product site; the card button links here instead of opening the inquiry form. */
+  link?: string;
 };
 
 /* ── Ready-made platforms (unchanged) ───────────────────────────── */
 const solutions: Solution[] = [
   {
-    title: "Viduvaru",
-    subtitle: "Online Ticket Booking for Boat Services",
-    description:
-      "Self-service bookings, capacity management, e-ticketing, and boarding validation designed for marine transport.",
-    image: "/solution/boat.webp",
-  },
-  {
-    title: "Lush Hotel Cloud",
-    subtitle: "Hotel Internal Management System",
-    description:
-      "A centralized cloud suite for reservations, housekeeping, inventory, and finance, built for multi-property operations.",
-    image: "/solution/hotel.webp",
-  },
-  {
-    title: "Property Management System",
-    subtitle: "Unified property oversight",
-    description:
-      "Digital workflows for property listings, maintenance tracking, tenant relations, and revenue oversight.",
-    image: "/solution/realstate.webp",
-  },
-  {
-    title: "Travel Agency CRM System",
-    subtitle: "Lead-to-trip lifecycle",
+    title: "Lush Travel Cloud",
+    subtitle: "Travel Agency Operating System",
     description:
       "Automate inquiries, itineraries, payments, and post-trip follow-ups with a CRM tuned for travel teams.",
     image: "/solution/travel.webp",
+    link: "https://lushtravelcloud.com/",
   },
 ];
 
@@ -754,10 +736,7 @@ export default function SolutionsPage() {
 
           {/* ── SOLUTION GRID ────────────────────────── */}
           <div className="grid gap-px border border-slate-100 overflow-hidden">
-            {solutions
-              .slice()
-              .reverse()
-              .map((solution, index) => (
+            {solutions.map((solution, index) => (
                 <div
                   key={solution.title}
                   ref={(el) => {
@@ -792,13 +771,13 @@ export default function SolutionsPage() {
                   <div className="relative flex flex-col justify-between p-8 sm:p-12 lg:p-20 lg:py-28 bg-white border-l border-slate-100 transition-all duration-500 overflow-hidden">
                     <div className="flex items-center gap-3 mb-8">
                       <span className="sol-serif text-xs italic text-slate-300 tabular-nums">
-                        {String(solutions.length - index).padStart(2, "0")}
+                        {String(index + 1).padStart(2, "0")}
                       </span>
                       <div className="h-px flex-1 bg-slate-100 group-hover:bg-emerald-200 transition-colors duration-500" />
                     </div>
 
                     <div className="flex-1">
-                      <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-[0.22em] mb-3">
+                      <p className="text-sm sm:text-base font-bold text-emerald-700 uppercase tracking-[0.18em] mb-4">
                         {solution.subtitle}
                       </p>
 
@@ -812,6 +791,32 @@ export default function SolutionsPage() {
                     </div>
 
                     <div className="mt-8">
+                      {solution.link ? (
+                        <a
+                          href={solution.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/btn relative cursor-pointer inline-flex items-center gap-3 px-8 py-4 bg-slate-900 text-white text-[10px] font-bold uppercase tracking-[0.18em] overflow-hidden transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(0,0,0,0.12)] active:scale-[0.98]"
+                        >
+                        <span className="relative z-10 text-white transition-colors duration-300">
+                          Visit Lush Travel Cloud
+                        </span>
+                        <svg
+                          className="relative z-10 text-white h-3.5 w-3.5 transition-transform duration-500 group-hover/btn:translate-x-1.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"
+                          />
+                        </svg>
+                        <div className="absolute inset-0 bg-emerald-600 translate-x-[-101%] group-hover/btn:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.85,0,0.15,1)]" />
+                      </a>
+                      ) : (
                       <button
                         onClick={() => setSelectedSolution(solution)}
                         className="group/btn relative cursor-pointer inline-flex items-center gap-3 px-8 py-4 bg-slate-900 text-white text-[10px] font-bold uppercase tracking-[0.18em] overflow-hidden transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(0,0,0,0.12)] active:scale-[0.98]"
@@ -834,6 +839,7 @@ export default function SolutionsPage() {
                         </svg>
                         <div className="absolute inset-0 bg-emerald-600 translate-x-[-101%] group-hover/btn:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.85,0,0.15,1)]" />
                       </button>
+                      )}
                     </div>
                   </div>
                 </div>

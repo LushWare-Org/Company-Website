@@ -38,8 +38,8 @@ export const tourismOutline: PageOutline = {
     kind: 'caseStudy',
     heading: 'Travel platforms we have built',
     intro:
-      'We have delivered booking systems, B2B portals and agency management platforms for travel businesses in the Maldives and beyond. These are live today.',
-    projects: ['crownvoyages', 'yomaldives', 'dreamspeed'],
+      'We have delivered travel deal platforms, B2B portals and travel websites for travel businesses in the Maldives and beyond. These are live today.',
+    projects: ['meetmemaldives', 'yomaldives', 'traveliccted'],
   },
   guide: {
     heading: 'Choosing tourism and hospitality software',
