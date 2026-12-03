@@ -1,5 +1,4 @@
 import React from "react";
-import WhyChooseLushWare from "../../components/WhyChooseLushWare";
 import ValueCard from "../../components/ValueCard";
 import { useNavigate } from "react-router-dom";
 import { OutlineClose, OutlineProblems, WhoItsFor } from "@/components/PageOutline";
@@ -305,7 +304,6 @@ const AIAgents: React.FC = () => {
             </div>
           </section>
 
-          <WhyChooseLushWare />
 
           {/* ── FEATURES, PROOF, GUIDE, FAQ, CTA ─────── */}
           <OutlineClose outline={aiAgentsOutline} />

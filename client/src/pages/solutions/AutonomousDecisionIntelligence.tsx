@@ -1,6 +1,5 @@
 import React from "react";
 import QuestionItem from "../../components/QuestionItem";
-import WhyChooseLushWare from "../../components/WhyChooseLushWare";
 import ValueCard from "../../components/ValueCard";
 import CapabilityBlock, { type Capability } from "../../components/CapabilityBlock";
 import { useNavigate } from "react-router-dom";
@@ -575,7 +574,6 @@ const LoopRow: React.FC<{ steps: string[]; dark?: boolean }> = ({ steps, dark })
             </div>
           </section>
 
-          <WhyChooseLushWare />
 
           {/* ── FAQ ──────────────────────────────────── */}
           <div className="max-w-7xl mx-auto pt-8">

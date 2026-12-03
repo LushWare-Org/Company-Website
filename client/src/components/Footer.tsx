@@ -39,6 +39,7 @@ const COLUMNS: FooterGroup[][] = [
       links: [
         { name: "Projects", to: "/work" },
         { name: "Blog", to: "/blog" },
+        { name: "Product Builder Programme", to: "/project-base" },
         { name: "Contact", to: "/contact" },
       ],
     },

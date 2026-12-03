@@ -1,5 +1,4 @@
 import React from "react";
-import WhyChooseLushWare from "../../components/WhyChooseLushWare";
 import { Link } from "react-router-dom";
 import { OutlineClose, OutlineProblems, WhoItsFor } from "@/components/PageOutline";
 import { mobileAppsOutline } from "@/data/outlines/smb";
@@ -716,7 +715,6 @@ const MobileApps: React.FC = () => {
             </div>
           </section>
 
-          <WhyChooseLushWare />
 
           {/* ── FEATURES, PROOF, GUIDE, FAQ, CTA ─────── */}
           <OutlineClose outline={mobileAppsOutline} />

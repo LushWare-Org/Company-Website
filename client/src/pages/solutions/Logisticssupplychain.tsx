@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import IndustryServiceMap from "@/components/IndustryServiceMap";
-import WhyChooseLushWare from "../../components/WhyChooseLushWare";
 import ValueCard from "../../components/ValueCard";
 import { useNavigate } from "react-router-dom";
 import { OutlineClose, OutlineProblems, WhoItsFor } from "@/components/PageOutline";
@@ -702,7 +701,6 @@ const Chain: React.FC<{ steps: string[]; dark?: boolean }> = ({ steps, dark }) =
             </div>
           </section>
 
-          <WhyChooseLushWare />
 
           {/* ── FEATURES, PROOF, GUIDE, FAQ, CTA ─────── */}
           <OutlineClose

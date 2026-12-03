@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
-import JoinSection from "@/components/JoinSection";
 import SignalMarquee from "@/components/home/SignalMarquee";
 import Manifesto from "@/components/home/Manifesto";
 import CapabilityMap from "@/components/home/CapabilityMap";
@@ -49,7 +48,6 @@ export default function Homepage() {
         <DeepTechLab />
         <ResearchTrack />
         <ShippedWork />
-        <JoinSection />
         <FinalCta />
       </div>
     </>

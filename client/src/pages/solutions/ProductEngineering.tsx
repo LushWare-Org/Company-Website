@@ -1,6 +1,5 @@
 import React from "react";
 import QuestionItem from "../../components/QuestionItem";
-import WhyChooseLushWare from "../../components/WhyChooseLushWare";
 import ValueCard from "../../components/ValueCard";
 import TechnologiesSection from "../../components/TechnologiesSection";
 import CapabilityBlock from "../../components/CapabilityBlock";
@@ -402,7 +401,6 @@ const ProductEngineering: React.FC = () => {
           {/* ── TECHNOLOGIES (with logos) ────────────── */}
           <TechnologiesSection />
 
-          <WhyChooseLushWare />
 
           {/* ── FAQ ──────────────────────────────────── */}
           <div className="max-w-7xl mx-auto pt-8">
