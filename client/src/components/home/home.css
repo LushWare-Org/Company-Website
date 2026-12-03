@@ -1,0 +1,216 @@
+/* Homepage sections (components/home). Fonts are loaded by Homepage.tsx. */
+
+.lw-home,
+.lw-home * {
+	font-family: 'DM Sans', sans-serif;
+}
+.lw-home .lw-serif {
+	font-family: 'DM Serif Display', serif;
+}
+.lw-home .lw-mono {
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Section label: [ 01 ] What we do */
+.lw-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+/* Technical grid backgrounds */
+.lw-grid-dark {
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+	background-size: 56px 56px;
+}
+.lw-grid-light {
+	background-image:
+		linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+	background-size: 56px 56px;
+}
+
+/* Corner ticks on a box */
+.lw-ticks {
+	position: relative;
+}
+.lw-ticks::before,
+.lw-ticks::after {
+	content: '';
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	border-color: currentColor;
+	pointer-events: none;
+}
+.lw-ticks::before {
+	top: -1px;
+	left: -1px;
+	border-top: 1.5px solid;
+	border-left: 1.5px solid;
+}
+.lw-ticks::after {
+	right: -1px;
+	bottom: -1px;
+	border-right: 1.5px solid;
+	border-bottom: 1.5px solid;
+}
+
+/* Marquee */
+.lw-marquee-track {
+	display: flex;
+	width: max-content;
+	animation: lw-marquee 60s linear infinite;
+}
+.lw-marquee:hover .lw-marquee-track {
+	animation-play-state: paused;
+}
+@keyframes lw-marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* Reveal on scroll (Homepage adds .is-visible) */
+.lw-reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity 900ms ease,
+		transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lw-reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+/* Research track bars grow when visible */
+.lw-bar {
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-visible .lw-bar {
+	transform: scaleX(1);
+}
+
+/* ── Lab demo animations ─────────────────────────── */
+.lw-demo * {
+	transform-box: fill-box;
+}
+@keyframes lw-scan {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(560px);
+	}
+}
+@keyframes lw-box {
+	0%,
+	12% {
+		opacity: 0;
+	}
+	18%,
+	85% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+@keyframes lw-pulse {
+	0% {
+		transform: scale(0.6);
+		opacity: 0.9;
+	}
+	100% {
+		transform: scale(2.6);
+		opacity: 0;
+	}
+}
+@keyframes lw-flow {
+	to {
+		stroke-dashoffset: -200;
+	}
+}
+@keyframes lw-grow {
+	0% {
+		transform: scaleX(0);
+	}
+	60%,
+	90% {
+		transform: scaleX(1);
+	}
+	100% {
+		transform: scaleX(1);
+		opacity: 0;
+	}
+}
+@keyframes lw-wave {
+	to {
+		transform: translateX(-200px);
+	}
+}
+@keyframes lw-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@keyframes lw-blink {
+	50% {
+		opacity: 0.25;
+	}
+}
+.lw-a-scan {
+	animation: lw-scan 5s linear infinite;
+}
+.lw-a-box {
+	animation: lw-box 5s ease infinite;
+	opacity: 0;
+}
+.lw-a-pulse {
+	transform-origin: center;
+	animation: lw-pulse 2.4s ease-out infinite;
+}
+.lw-a-flow {
+	stroke-dasharray: 6 14;
+	animation: lw-flow 4s linear infinite;
+}
+.lw-a-grow {
+	transform-origin: left;
+	animation: lw-grow 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.lw-a-wave {
+	animation: lw-wave 4s linear infinite;
+}
+.lw-a-spin {
+	transform-origin: center;
+	animation: lw-spin 3s linear infinite;
+}
+.lw-a-blink {
+	animation: lw-blink 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lw-home *,
+	.lw-home *::before,
+	.lw-home *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	.lw-reveal,
+	.lw-a-box {
+		opacity: 1;
+		transform: none;
+	}
+	.lw-bar {
+		transform: none;
+	}
+}
