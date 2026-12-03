@@ -160,6 +160,36 @@ export const ROUTES: RouteSeo[] = [
     market: 'commercialMep',
     priority: 0.9,
   },
+  {
+    path: '/industries/industrial-hvac-mep',
+    title: 'Industrial HVAC & MEP Software — Critical Plant & Utilities | LushWare',
+    description:
+      'Industrial HVAC & MEP software for factories, data centres, pharma and process plants: critical utility monitoring, condition-based maintenance, energy analytics, environmental records and shutdown planning.',
+    service: 'Industrial HVAC and MEP Monitoring and Maintenance Software',
+    market: 'industrial',
+    image: '/og/industry-industrial-hvac-mep.jpg',
+    priority: 0.9,
+  },
+  {
+    path: '/industries/construction',
+    title: 'Construction Management Software — Budget to Handover | LushWare',
+    description:
+      'Construction management software for contractors and developers: job costing, variations, daily site diaries, drawings and RFIs, subcontractors, payment claims, snags and handover.',
+    service: 'Construction Management Software',
+    market: 'smb',
+    image: '/og/industry-construction.jpg',
+    priority: 0.9,
+  },
+  {
+    path: '/industries/growing-businesses',
+    title: 'Business Software for Small & Mid-Sized Businesses | LushWare',
+    description:
+      'Business software for growing small and mid-sized businesses: one system for customers, orders, stock and jobs, CRM and follow-ups, workflow automation, AI agents and customer and staff apps.',
+    service: 'Business Software for Small and Mid-Sized Businesses',
+    market: 'smb',
+    image: '/og/industry-growing-businesses.jpg',
+    priority: 0.9,
+  },
 
   // ── Manufacturing & supply chain: global ──────────────────────────────
   {

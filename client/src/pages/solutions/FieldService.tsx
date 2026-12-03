@@ -1,3 +1,4 @@
+import IndustryServiceMap from "@/components/IndustryServiceMap";
 import IndustryLanding, { type LandingContent } from "@/components/IndustryLanding";
 import { fieldServiceOutline } from "@/data/outlines/trades";
 
@@ -50,6 +51,7 @@ const content: LandingContent = {
     text: "Delivering large commercial projects or AMC/PPM contracts in Europe, the Middle East or Asia?",
     links: [{ label: "Commercial HVAC & MEP software", to: "/industries/commercial-hvac-mep" }],
   },
+  afterCapabilities: <IndustryServiceMap industry="fieldService" className="block max-w-7xl mx-auto px-6 mb-20 md:mb-28" />,
   outline: fieldServiceOutline,
 };
 

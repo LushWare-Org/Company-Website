@@ -1,5 +1,6 @@
 // pages/SolutionsPage.tsx
 import React, { useEffect, useRef, useState } from "react";
+import IndustryServiceMap from "@/components/IndustryServiceMap";
 import { createPortal } from "react-dom";
 import InquiryForm from "../components/InquiryForm";
 import SolutionTopicStepper from "../components/SolutionTopicStepper";
@@ -427,6 +428,9 @@ export default function SolutionsPage() {
               </div>
             </div>
           </section>
+
+          {/* ── HOW WE SERVE THIS INDUSTRY: 5 SERVICE CATEGORIES ── */}
+          <IndustryServiceMap industry="tourism" className="block my-16 md:my-24" />
 
           {/* ── OUR SOLUTIONS (tabs) ─────────────────── */}
           <section className="bg-white py-16 md:py-20 px-0">

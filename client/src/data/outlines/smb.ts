@@ -83,6 +83,7 @@ export const customSoftwareOutline: PageOutline = {
     ],
   },
   related: [
+    '/industries/growing-businesses',
     '/solutions/ai-crm-optimization',
     '/solutions/ai-agents',
     '/solutions/mobile-apps',
@@ -174,6 +175,7 @@ export const aiAgentsOutline: PageOutline = {
     ],
   ),
   related: [
+    '/industries/growing-businesses',
     '/solutions/ai-crm-optimization',
     '/custom-software-development',
     '/deep-tech/advanced-nlp-multimodal-ai',
@@ -292,6 +294,7 @@ export const mobileAppsOutline: PageOutline = {
     ],
   },
   related: [
+    '/industries/growing-businesses',
     '/custom-software-development',
     '/industries/field-service',
     '/solutions/warehouse-management',

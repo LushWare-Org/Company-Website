@@ -36,6 +36,9 @@ import Manufacturing from './pages/solutions/Manufacturing'
 import LogisticsSupplyChain from './pages/solutions/Logisticssupplychain'
 import FieldService from './pages/solutions/FieldService'
 import CommercialMEP from './pages/solutions/CommercialMEP'
+import IndustrialMEP from './pages/solutions/IndustrialMEP'
+import Construction from './pages/solutions/Construction'
+import GrowingBusinesses from './pages/solutions/GrowingBusinesses'
 import TravelAgencySoftware from './pages/solutions/TravelAgencySoftware'
 import PredictiveMaintenance from './pages/solutions/PredictiveMaintenance'
 import OEEMonitoring from './pages/solutions/OEEMonitoring'
@@ -158,6 +161,9 @@ function App() {
           <Route path="/solutions/travel-agency-software" element={<TravelAgencySoftware />} />
           <Route path="/industries/field-service" element={<FieldService />} />
           <Route path="/industries/commercial-hvac-mep" element={<CommercialMEP />} />
+          <Route path="/industries/industrial-hvac-mep" element={<IndustrialMEP />} />
+          <Route path="/industries/construction" element={<Construction />} />
+          <Route path="/industries/growing-businesses" element={<GrowingBusinesses />} />
           <Route path="/solutions/predictive-maintenance" element={<PredictiveMaintenance />} />
           <Route path="/solutions/oee-monitoring" element={<OEEMonitoring />} />
           <Route path="/solutions/warehouse-management" element={<WarehouseManagement />} />

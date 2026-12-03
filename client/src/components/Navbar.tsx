@@ -5,7 +5,7 @@ import DeepTechIcon from "./DeepTechIcon";
 import { DEEP_TECH_HUB, DEEP_TECH_PATH, DEEP_TECH_SERVICES } from "@/data/deepTech";
 import { RD_SERVICES, type RDSlug } from "@/data/rdServices";
 
-type MenuKey = "deeptech" | "services" | "solutions";
+type MenuKey = "deeptech" | "services" | "industries" | "solutions";
 
 type MenuItem = { name: string; to: string; desc: string; icon: ReactNode };
 /** `stack`: render under the previous group in the same desktop column. */
@@ -149,6 +149,12 @@ const icons = {
       <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
     </Icon>
   ),
+  crane: (
+    <Icon>
+      <path d="M6 22V4M6 4h14M6 4 2 8h4M10 4l-4 4M16 4v5M14 9h4v3h-4z" />
+      <path d="M3 22h6" />
+    </Icon>
+  ),
   building: (
     <Icon>
       <rect x="4" y="2" width="16" height="20" rx="2" />
@@ -285,7 +291,7 @@ const menus: Record<MenuKey, MegaMenu> = {
       },
     ],
   },
-  solutions: {
+  industries: {
     groups: [
       {
         label: "Industries We Serve",
@@ -301,6 +307,18 @@ const menus: Record<MenuKey, MegaMenu> = {
             to: "/industries/commercial-hvac-mep",
             desc: "MEP projects, AMC and PPM for Europe, the Middle East and Asia.",
             icon: icons.building,
+          },
+          {
+            name: "Industrial HVAC & MEP",
+            to: "/industries/industrial-hvac-mep",
+            desc: "Critical plant, utilities and energy for factories, data centres and process sites.",
+            icon: icons.wind,
+          },
+          {
+            name: "Construction",
+            to: "/industries/construction",
+            desc: "Job costing, variations, site diaries and handover for contractors.",
+            icon: icons.crane,
           },
           {
             name: "Manufacturing",
@@ -322,12 +340,16 @@ const menus: Record<MenuKey, MegaMenu> = {
           },
           {
             name: "Growing Businesses (SMB)",
-            to: "/custom-software-development",
-            desc: "Custom software for small and mid-sized businesses worldwide.",
+            to: "/industries/growing-businesses",
+            desc: "Business systems, CRM, AI agents and apps for small and mid-sized businesses.",
             icon: icons.code,
           },
         ],
       },
+    ],
+  },
+  solutions: {
+    groups: [
       {
         label: "Popular Solutions",
         items: [
@@ -365,6 +387,13 @@ const menus: Record<MenuKey, MegaMenu> = {
       },
     ],
   },
+};
+
+const MENU_LABELS: Record<MenuKey, string> = {
+  deeptech: "Deep Tech",
+  services: "Services",
+  industries: "Industries",
+  solutions: "Solutions",
 };
 
 const links = [
@@ -697,7 +726,8 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center justify-center space-x-6 xl:space-x-10">
           {trigger("deeptech", "Deep Tech")}
           {trigger("services", "Services")}
-          {trigger("solutions", "Industries")}
+          {trigger("industries", "Industries")}
+          {trigger("solutions", "Solutions")}
           {links.map((link) => (
             <Link
               key={link.name}
@@ -768,6 +798,7 @@ export default function Navbar() {
       {/* Desktop mega panels (sit under the bar, above the dim layer) */}
       {panel("deeptech")}
       {panel("services")}
+      {panel("industries")}
       {panel("solutions")}
 
       {/* ── MOBILE DRAWER ─────────────────────────── */}
@@ -799,7 +830,7 @@ export default function Navbar() {
               </div>
 
               <div className="flex flex-col px-4 py-5 space-y-1">
-                {(["deeptech", "services", "solutions"] as MenuKey[]).map((k, idx) => (
+                {(["deeptech", "services", "industries", "solutions"] as MenuKey[]).map((k, idx) => (
                   <div key={k}>
                     <button
                       onClick={() =>
@@ -812,7 +843,7 @@ export default function Navbar() {
                     >
                       <span className="flex items-center justify-between">
                         <span>
-                          {k === "deeptech" ? "Deep Tech" : k === "services" ? "Services" : "Industries"}
+                          {MENU_LABELS[k]}
                         </span>
                         <span
                           className={`text-emerald-600 transition-transform duration-300 text-base leading-none ${

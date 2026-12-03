@@ -96,6 +96,8 @@ export const commercialMepOutline: PageOutline = {
     '/solutions/iot-product-development',
     '/solutions/ai-process-optimization',
     '/industries/field-service',
+    '/industries/industrial-hvac-mep',
+    '/industries/construction',
   ],
   faq: [
     {

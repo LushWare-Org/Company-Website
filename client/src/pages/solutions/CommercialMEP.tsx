@@ -1,3 +1,4 @@
+import IndustryServiceMap from "@/components/IndustryServiceMap";
 import IndustryLanding, { type LandingContent } from "@/components/IndustryLanding";
 import { commercialMepOutline } from "@/data/outlines/commercialMep";
 
@@ -47,9 +48,13 @@ const content: LandingContent = {
     ],
   },
   marketRelated: {
-    text: "Running a residential or light-commercial service business in North America or Australasia?",
-    links: [{ label: "Field service software", to: "/industries/field-service" }],
+    text: "Running a residential or light-commercial service business in North America or Australasia, or maintaining critical plant on an industrial site?",
+    links: [
+      { label: "Field service software", to: "/industries/field-service" },
+      { label: "Industrial HVAC & MEP software", to: "/industries/industrial-hvac-mep" },
+    ],
   },
+  afterCapabilities: <IndustryServiceMap industry="commercialMep" className="block max-w-7xl mx-auto px-6 mb-20 md:mb-28" />,
   outline: commercialMepOutline,
 };
 

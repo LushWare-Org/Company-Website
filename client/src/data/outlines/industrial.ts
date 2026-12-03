@@ -94,6 +94,7 @@ export const manufacturingOutline: PageOutline = {
     '/solutions/ai-process-optimization',
     '/industries/logistics-supply-chain',
     '/solutions/warehouse-management',
+    '/industries/industrial-hvac-mep',
   ],
   faq: [
     {

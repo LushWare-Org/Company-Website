@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import IndustryServiceMap from "@/components/IndustryServiceMap";
 import WhyChooseLushWare from "../../components/WhyChooseLushWare";
 import ValueCard from "../../components/ValueCard";
 import { useNavigate } from "react-router-dom";
@@ -429,6 +430,9 @@ const Chain: React.FC<{ steps: string[]; dark?: boolean }> = ({ steps, dark }) =
               </div>
             </div>
           </section>
+
+          {/* ── HOW WE SERVE THIS INDUSTRY: 5 SERVICE CATEGORIES ── */}
+          <IndustryServiceMap industry="manufacturing" className="block my-16 md:my-24" />
 
           {/* ── OUR SOLUTIONS (tabs) ─────────────────── */}
           <section className="bg-white py-16 md:py-20 px-2">
