@@ -101,7 +101,6 @@ export const aiCrmOutline: PageOutline = {
   related: [
     '/custom-software-development',
     '/solutions/ai-agents',
-    '/solutions/bpm',
     '/solutions/travel-agency-software',
   ],
   faq: [

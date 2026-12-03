@@ -9,9 +9,7 @@ import Homepage from './pages/Homepage'
 import SolutionsPage from './pages/SolutionsPage'
 import AIAgents from './pages/solutions/AIAgents'
 import AICRMOptimization from './pages/solutions/AICRMOptimization'
-import BPM from './pages/solutions/BPM'
 import MobileApps from './pages/solutions/MobileApps'
-import Websites from './pages/solutions/Websites'
 import WorkPage from './pages/WorkPage'
 import CaseStudyPage from './pages/CaseStudyPage'
 import ProjectBasePage from './pages/ProjectBasePage'
@@ -44,6 +42,13 @@ import OEEMonitoring from './pages/solutions/OEEMonitoring'
 import WarehouseManagement from './pages/solutions/WarehouseManagement'
 import CustomSoftwareDevelopment from './pages/CustomSoftwareDevelopment'
 import NotFoundPage from './pages/NotFoundPage'
+import DeepTechHub from './pages/deeptech/DeepTechHub'
+import DeepTechService from './pages/deeptech/DeepTechService'
+import { DEEP_TECH_PATH, DEEP_TECH_SERVICES } from './data/deepTech'
+import RDService from './pages/rd/RDService'
+import CategoryHub from './pages/CategoryHub'
+import { CATEGORIES } from './data/categories'
+import { RD_SERVICES } from './data/rdServices'
 import Seo from './seo/Seo'
 
 // The rich-text editor is admin-only and heavy: load it on demand.
@@ -137,6 +142,18 @@ function App() {
           <Route path="/industries/plumbing" element={<Navigate to="/industries/field-service" replace />} />
           <Route path="/industries/electrical" element={<Navigate to="/industries/field-service" replace />} />
           <Route path="/solutions/crm" element={<Navigate to="/solutions/ai-crm-optimization" replace />} />
+          <Route path="/solutions/bpm" element={<Navigate to="/custom-software-development" replace />} />
+          <Route path="/solutions/websites" element={<Navigate to="/custom-software-development" replace />} />
+          <Route path={DEEP_TECH_PATH} element={<DeepTechHub />} />
+          {CATEGORIES.map((c) => (
+            <Route key={c.slug} path={c.path} element={<CategoryHub slug={c.slug} />} />
+          ))}
+          {DEEP_TECH_SERVICES.map((s) => (
+            <Route key={s.slug} path={s.path} element={<DeepTechService slug={s.slug} />} />
+          ))}
+          {RD_SERVICES.map((s) => (
+            <Route key={s.slug} path={s.path} element={<RDService slug={s.slug} />} />
+          ))}
           <Route path="/industries/tourism-hospitality" element={<SolutionsPage />} />
           <Route path="/solutions/travel-agency-software" element={<TravelAgencySoftware />} />
           <Route path="/industries/field-service" element={<FieldService />} />
@@ -147,8 +164,6 @@ function App() {
           <Route path="/custom-software-development" element={<CustomSoftwareDevelopment />} />
           <Route path="/solutions/ai-crm-optimization" element={<AICRMOptimization />} />
           <Route path="/solutions/ai-agents" element={<AIAgents />} />
-          <Route path="/solutions/bpm" element={<BPM />} />
-          <Route path="/solutions/websites" element={<Websites />} />
           <Route path="/solutions/mobile-apps" element={<MobileApps />} />
           <Route path="/solutions/iot-product-development" element={<IoTProductDevelopment />} />
           <Route path="/solutions/product-engineering" element={<ProductEngineering />} />

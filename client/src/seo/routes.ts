@@ -5,6 +5,9 @@
 import { faqPageJsonLd, getRouteFaq } from '../data/faq'
 import { MARKETS, type MarketId } from '../data/markets'
 import { getBlogState } from '../data/blogStore'
+import { DEEP_TECH_HUB, DEEP_TECH_PATH, DEEP_TECH_SERVICES } from '../data/deepTech'
+import { RD_SERVICES } from '../data/rdServices'
+import { CATEGORIES, getCategory } from '../data/categories'
 import type { BlogPost } from '../types/blog'
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://lushware.net').replace(/\/$/, '')
@@ -25,6 +28,9 @@ export const REDIRECTS = [
   { from: '/industries/plumbing', to: '/industries/field-service' },
   { from: '/industries/electrical', to: '/industries/field-service' },
   { from: '/solutions/crm', to: '/solutions/ai-crm-optimization' },
+  // Removed Software & Digital services (BPM, corporate websites) → Complex Software Systems Development.
+  { from: '/solutions/bpm', to: '/custom-software-development' },
+  { from: '/solutions/websites', to: '/custom-software-development' },
 ]
 
 export const ORGANIZATION = {
@@ -33,12 +39,23 @@ export const ORGANIZATION = {
   telephone: '+94716430053',
   logo: '/logo.jpeg',
   description:
-    'Custom software and mobile app development company based in Sri Lanka, building CRMs, web apps, iOS and Android apps and AI automation for growing businesses worldwide.',
+    'Software and deep tech engineering company based in Sri Lanka: complex software systems, iOS and Android apps, AI, computer vision, digital twins, scientific computing, edge AI and robotics software for businesses and research organisations worldwide.',
   /** ISO 3166-1 alpha-2 country of the head office. */
   country: 'LK',
   /** Main services, most important first (schema.org knowsAbout). */
   knowsAbout: [
     'Custom Software Development',
+    'Computer Vision',
+    'Digital Twins',
+    'Simulation Engineering',
+    'Natural Language Processing',
+    'Multimodal AI',
+    'Scientific Machine Learning',
+    'Edge AI',
+    'Industrial IoT',
+    'Robotics Software',
+    'Research and Development',
+    'Technical Feasibility Studies',
     'Mobile App Development',
     'iOS App Development',
     'Android App Development',
@@ -94,15 +111,20 @@ const fieldService = { name: 'Field Service Software', path: '/industries/field-
 const manufacturing = { name: 'Manufacturing', path: '/industries/manufacturing' }
 const logistics = { name: 'Logistics & Supply Chain', path: '/industries/logistics-supply-chain' }
 const tourism = { name: 'Tourism & Hospitality', path: '/industries/tourism-hospitality' }
-const customSoftware = { name: 'Custom Software Development', path: '/custom-software-development' }
+const deepTech = { name: 'Deep Tech', path: DEEP_TECH_PATH }
 const work = { name: 'Our Work', path: '/work' }
+const hub = (slug: Parameters<typeof getCategory>[0]) => ({ name: getCategory(slug).name, path: getCategory(slug).path })
+const rd = hub('research-development')
+const ai = hub('ai-intelligence')
+const hardware = hub('hardware-iot')
+const software = hub('software-digital')
 
 export const ROUTES: RouteSeo[] = [
   {
     path: '/',
-    title: 'LushWare — Business Operations on Autopilot',
+    title: 'LushWare — Deep Tech, AI & Complex Software Engineering',
     description:
-      'Custom software and iOS/Android app development for growing businesses worldwide, plus field service, MEP, manufacturing and tourism software. No upfront payment.',
+      'Computer vision, digital twins, multimodal AI, scientific computing, edge AI and robotics software, plus complex software systems and iOS/Android apps for businesses worldwide.',
     priority: 1.0,
     changefreq: 'weekly',
   },
@@ -213,12 +235,13 @@ export const ROUTES: RouteSeo[] = [
   // ── Global SMBs: custom projects ──────────────────────────────────────
   {
     path: '/custom-software-development',
-    title: 'Custom Software Development Company for SMBs | LushWare',
+    title: 'Custom Software Development — Complex Software Systems | LushWare',
     description:
-      'Custom software development for growing businesses worldwide: CRMs, web apps, portals, mobile apps and AI automation. No upfront payment — we build first.',
+      'Complex software systems development: enterprise and custom business software, SaaS platforms, APIs, real-time and cloud-native systems. No upfront payment — we build first.',
     service: 'Custom Software Development',
     market: 'smb',
     image: '/og/custom-software-development.jpg',
+    breadcrumb: [software],
     priority: 0.9,
   },
   {
@@ -228,7 +251,7 @@ export const ROUTES: RouteSeo[] = [
       'AI-powered CRM optimization: we connect Salesforce, HubSpot, Zoho CRM or Pipedrive to WhatsApp, email and payments and add AI agents for lead scoring, follow-ups, churn prediction and forecasting.',
     service: 'AI-Powered CRM Optimization',
     market: 'smb',
-    breadcrumb: [customSoftware],
+    breadcrumb: [ai],
     priority: 0.8,
   },
   {
@@ -238,27 +261,7 @@ export const ROUTES: RouteSeo[] = [
       'Automate, engage and optimize with AI. LushWare designs AI agents and AI chatbots that handle customer conversations, qualify leads and automate repetitive work.',
     service: 'AI Agent Development',
     market: 'smb',
-    breadcrumb: [customSoftware],
-    priority: 0.8,
-  },
-  {
-    path: '/solutions/bpm',
-    title: 'Business Process Management (BPM) Software | LushWare',
-    description:
-      'Streamline operations with business process management software — workflow automation, approvals, and real-time visibility for operational excellence.',
-    service: 'Business Process Management Software',
-    market: 'smb',
-    breadcrumb: [customSoftware],
-    priority: 0.8,
-  },
-  {
-    path: '/solutions/websites',
-    title: 'Business & Corporate Website Development | LushWare',
-    description:
-      'Build a strong digital presence with professional, fast, SEO-ready business and corporate websites designed to convert visitors into customers.',
-    service: 'Website Development',
-    market: 'smb',
-    breadcrumb: [customSoftware],
+    breadcrumb: [ai],
     priority: 0.8,
   },
   {
@@ -268,18 +271,64 @@ export const ROUTES: RouteSeo[] = [
       'iOS and Android app development for businesses worldwide: customer apps and offline field apps connected to your systems. No upfront payment — we build first.',
     service: 'Mobile Application Development',
     market: 'smb',
-    breadcrumb: [customSoftware],
     image: '/og/mobile-apps.jpg',
+    breadcrumb: [software],
     priority: 0.8,
   },
 
-  // ── Engineering & AI capabilities ─────────────────────────────────────
+  // ── Deep Tech: worldwide ──────────────────────────────────────────────
+  {
+    path: DEEP_TECH_PATH,
+    title: DEEP_TECH_HUB.seo.title,
+    description: DEEP_TECH_HUB.seo.description,
+    image: DEEP_TECH_HUB.image.og,
+    priority: 0.9,
+  },
+
+  // ── Service category hubs ─────────────────────────────────────────────
+  ...CATEGORIES.map(
+    (c): RouteSeo => ({
+      path: c.path,
+      title: c.seo.title,
+      description: c.seo.description,
+      service: c.seo.service,
+      image: c.image.og,
+      priority: 0.9,
+    }),
+  ),
+  ...DEEP_TECH_SERVICES.map(
+    (s): RouteSeo => ({
+      path: s.path,
+      title: s.seo.title,
+      description: s.seo.description,
+      service: s.seo.service,
+      breadcrumb: [deepTech],
+      image: s.image.og,
+      priority: 0.9,
+    }),
+  ),
+
+  // ── Research & Development: deep tech R&D services, worldwide ─────────
+  ...RD_SERVICES.map(
+    (s): RouteSeo => ({
+      path: s.path,
+      title: s.seo.title,
+      description: s.seo.description,
+      service: s.seo.service,
+      breadcrumb: [rd],
+      image: s.image.og,
+      priority: 0.9,
+    }),
+  ),
+
+  // ── AI & Intelligence, Hardware & IoT ─────────────────────────────────
   {
     path: '/solutions/iot-product-development',
     title: 'IoT Product Development Services | LushWare',
     description:
       'Connect devices and achieve operational excellence with end-to-end IoT product development — sensors, connectivity, cloud platforms and dashboards.',
     service: 'IoT Product Development',
+    breadcrumb: [hardware],
     priority: 0.8,
   },
   {
@@ -288,6 +337,7 @@ export const ROUTES: RouteSeo[] = [
     description:
       'From concept to market-ready hardware: product engineering, embedded systems, PCB design and firmware development, done properly.',
     service: 'Product Engineering',
+    breadcrumb: [hardware],
     priority: 0.8,
   },
   {
@@ -296,6 +346,7 @@ export const ROUTES: RouteSeo[] = [
     description:
       'See what is happening and know what to do next. AI process optimization that adds five layers of operational intelligence to your existing operations.',
     service: 'AI Process Optimization',
+    breadcrumb: [ai],
     priority: 0.8,
   },
   {
@@ -304,6 +355,7 @@ export const ROUTES: RouteSeo[] = [
     description:
       'Operations that decide, act and keep improving. Autonomous decision intelligence that moves your business step by step towards self-running operations.',
     service: 'Decision Intelligence',
+    breadcrumb: [ai],
     priority: 0.8,
   },
 

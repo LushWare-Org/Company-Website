@@ -7,7 +7,7 @@ export const customSoftwareOutline: PageOutline = {
   market: 'smb',
   product: 'custom software development',
   whoFor:
-    'Built for small and mid-sized businesses in North America, Europe, the Middle East and Asia-Pacific that have outgrown spreadsheets and off-the-shelf tools.',
+    'Built for start-ups, growing businesses and enterprises in North America, Europe, the Middle East and Asia-Pacific that have outgrown spreadsheets and off-the-shelf tools.',
   problems: {
     heading: 'What business owners tell us',
     intro: 'Founders, operations managers and finance leads describe the same moment when off-the-shelf stops working.',
@@ -27,7 +27,9 @@ export const customSoftwareOutline: PageOutline = {
       { term: 'CRM & AI automation', feature: 'Your existing CRM connected to WhatsApp, email and payments, with AI that qualifies leads and follows up, or a custom CRM when off-the-shelf does not fit.' },
       { term: 'Internal tools & admin panels', feature: 'Replace the spreadsheet: approvals, scheduling, stock, job tracking or whatever your team runs on.' },
       { term: 'Customer portals', feature: 'Let clients log in to see orders, documents, invoices and support tickets.' },
-      { term: 'Web & mobile apps', feature: 'iOS, Android and web apps for customers, staff or field teams.' },
+      { term: 'Web applications & portals', feature: 'Browser-based systems for customers, staff and partners, with APIs ready for a mobile app when you need one.' },
+      { term: 'Enterprise & SaaS platforms', feature: 'Multi-user, multi-tenant systems with roles, audit trails, billing and the scale to grow into.' },
+      { term: 'Real-time & cloud-native', feature: 'Live dashboards, messaging and event-driven services on scalable cloud infrastructure.' },
       { term: 'Automation & AI agents', feature: 'Chatbots, lead qualification, document processing and workflow automation that remove repetitive work.' },
       { term: 'Integrations', feature: 'Connect accounting, payments, email, WhatsApp and the tools you already pay for.' },
       { term: 'Managed hosting & support', feature: 'We host, monitor, patch and improve the system after launch — no handover and walk away.' },
@@ -83,9 +85,8 @@ export const customSoftwareOutline: PageOutline = {
   related: [
     '/solutions/ai-crm-optimization',
     '/solutions/ai-agents',
-    '/solutions/bpm',
-    '/solutions/websites',
     '/solutions/mobile-apps',
+    '/deep-tech',
     '/work',
   ],
   faq: [
@@ -175,7 +176,7 @@ export const aiAgentsOutline: PageOutline = {
   related: [
     '/solutions/ai-crm-optimization',
     '/custom-software-development',
-    '/solutions/bpm',
+    '/deep-tech/advanced-nlp-multimodal-ai',
     '/industries/tourism-hospitality',
     '/solutions/ai-process-optimization',
   ],
@@ -206,148 +207,6 @@ export const aiAgentsOutline: PageOutline = {
     text: 'Tell us which questions or tasks take the most time and we will show you what an AI agent can take off your plate.',
   },
   inquiry: { topic: 'AI Agents & AI Chatbots', industry: 'AI Agents' },
-}
-
-export const bpmOutline: PageOutline = {
-  path: '/solutions/bpm',
-  market: 'smb',
-  product: 'BPM software',
-  whoFor: 'Built for operations teams in small and mid-sized businesses worldwide that run approvals and workflows on email and spreadsheets.',
-  problems: {
-    heading: 'What operations managers tell us',
-    intro: 'Process problems sound the same in every industry.',
-    items: [
-      { quote: 'Approvals get stuck in someone\'s inbox.', detail: 'Purchase requests, leave and discounts wait days for a reply.' },
-      { quote: 'Nobody knows where a request is.', detail: 'Customers and staff chase status updates by phone and email.' },
-      { quote: 'Every team does it differently.', detail: 'The same process runs three ways, with different results.' },
-      { quote: 'We only find bottlenecks when a customer complains.', detail: 'There is no data on how long each step takes.' },
-      { quote: 'Audits mean digging through email.', detail: 'Who approved what, and when, is impossible to prove quickly.' },
-      { quote: 'Onboarding a new hire takes weeks.', detail: 'Processes live in people\'s heads, not in a system.' },
-    ],
-  },
-  features: {
-    heading: 'BPM features, in operations language',
-    intro: 'Workflow software described the way your teams describe their work.',
-    items: [
-      { term: 'Approval flows', feature: 'Multi-step approvals with rules, limits, delegation and mobile sign-off.' },
-      { term: 'Request forms', feature: 'Digital forms that replace email requests and feed straight into the workflow.' },
-      { term: 'Status tracking', feature: 'Everyone sees where each request is and who it is waiting on.' },
-      { term: 'SLA & escalation', feature: 'Deadlines per step with automatic reminders and escalation.' },
-      { term: 'Audit trail', feature: 'Every action, approval and change recorded with time and user.' },
-      { term: 'Process analytics', feature: 'Cycle times and bottlenecks by step, team and request type.' },
-    ],
-  },
-  proof: smbDemo(
-    'See one of your processes automated',
-    'Pick a process — purchase approvals, onboarding, customer requests — and we will walk through it running as an automated workflow.',
-    [
-      'A request is submitted through a digital form instead of email.',
-      'It routes to the right approver based on amount, department and rules.',
-      'An overdue step triggers a reminder and escalates automatically.',
-      'The completed request is logged with a full audit trail, and cycle time appears in the dashboard.',
-    ],
-  ),
-  related: [
-    '/custom-software-development',
-    '/solutions/ai-agents',
-    '/solutions/ai-process-optimization',
-  ],
-  faq: [
-    {
-      question: 'What is Business Process Management (BPM)?',
-      answer:
-        'BPM is a systematic approach to improving and automating business processes, ensuring efficiency, transparency, and alignment with organizational goals.',
-    },
-    {
-      question: 'How does BPM benefit my business?',
-      answer:
-        'BPM increases operational efficiency, reduces errors, enhances collaboration, and provides insights to continuously optimize workflows.',
-    },
-    {
-      question: 'Is BPM suitable for small businesses?',
-      answer:
-        'Absolutely. BPM solutions are scalable and can be tailored to small businesses, growing startups, and large enterprises.',
-    },
-    {
-      question: 'How does BPM ensure process optimization?',
-      answer:
-        'BPM provides monitoring, analytics, and reporting tools that help identify bottlenecks, track KPIs, and continuously improve business processes.',
-    },
-  ],
-  cta: {
-    heading: 'Unstick your slowest process',
-    text: 'Tell us which approval or workflow causes the most delays and we will show you how it would run automated.',
-  },
-  inquiry: { topic: 'Business Process Management', industry: 'BPM' },
-}
-
-export const websitesOutline: PageOutline = {
-  path: '/solutions/websites',
-  market: 'smb',
-  product: 'a business website',
-  whoFor: 'Built for small and mid-sized businesses worldwide that need a fast, professional website that brings in customers.',
-  problems: {
-    heading: 'What business owners tell us about their websites',
-    intro: 'The same complaints come up in almost every first call.',
-    items: [
-      { quote: 'Our website looks older than our business.', detail: 'An outdated site makes a strong business look small or unreliable.' },
-      { quote: 'Nobody finds us on Google.', detail: 'The site has no SEO structure, so competitors take the searches.' },
-      { quote: 'It\'s slow and broken on phones.', detail: 'Most visitors arrive on mobile and leave before the page loads.' },
-      { quote: 'We get visits but no inquiries.', detail: 'There is no clear call to action, form or booking flow.' },
-      { quote: 'I can\'t update it without calling a developer.', detail: 'Simple changes take days and cost money.' },
-      { quote: 'Our last web agency vanished.', detail: 'Hosting, security and updates were never anyone\'s job.' },
-    ],
-  },
-  features: {
-    heading: 'Website features, in plain terms',
-    intro: 'What you get, without the jargon.',
-    items: [
-      { term: 'Fast on every phone', feature: 'Mobile-first design with optimised images and pages that load quickly.' },
-      { term: 'Found on Google', feature: 'SEO-ready structure, page titles, descriptions, sitemap and structured data from day one.' },
-      { term: 'Inquiries & bookings', feature: 'Contact forms, WhatsApp buttons, booking and payment flows that turn visits into customers.' },
-      { term: 'Easy updates', feature: 'Change text, images and offers yourself, or ask us and we do it.' },
-      { term: 'Managed hosting', feature: 'Hosting, SSL, backups, security updates and monitoring handled for you.' },
-      { term: 'Analytics', feature: 'See where visitors come from and which pages bring inquiries.' },
-    ],
-  },
-  proof: {
-    kind: 'caseStudy',
-    heading: 'Websites we have built',
-    intro: 'Live websites we have designed and built for clients.',
-    projects: ['tripskyway', 'holidayvibes', 'traveliccted'],
-  },
-  related: [
-    '/custom-software-development',
-    '/industries/tourism-hospitality',
-    '/solutions/mobile-apps',
-  ],
-  faq: [
-    {
-      question: 'What is a corporate website?',
-      answer:
-        'A corporate website is a digital platform representing a business online, providing information, services, and engagement opportunities for clients, partners, and stakeholders.',
-    },
-    {
-      question: 'How does a business website benefit my company?',
-      answer:
-        'It increases brand visibility, strengthens credibility, generates leads, provides customer engagement channels, and allows your business to reach a global audience.',
-    },
-    {
-      question: 'Can my website be mobile-friendly?',
-      answer:
-        'Absolutely. All websites we design are responsive and optimized for mobile devices, ensuring an excellent user experience on smartphones and tablets.',
-    },
-    {
-      question: 'Do you provide SEO and performance optimization?',
-      answer:
-        'Yes. Our websites follow SEO best practices, fast loading speeds, and modern web standards to help your business rank higher and perform better online.',
-    },
-  ],
-  cta: {
-    heading: 'Turn your website into your best salesperson',
-    text: 'Send us your current site, or tell us about your business, and we will propose a website built to bring in inquiries.',
-  },
-  inquiry: { topic: 'Business & Corporate Websites', industry: 'Websites' },
 }
 
 export const mobileAppsOutline: PageOutline = {

@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
+import DeepTechIcon from "./DeepTechIcon";
+import { DEEP_TECH_HUB, DEEP_TECH_PATH, DEEP_TECH_SERVICES } from "@/data/deepTech";
+import { RD_SERVICES, type RDSlug } from "@/data/rdServices";
 
-type MenuKey = "services" | "solutions";
+type MenuKey = "deeptech" | "services" | "solutions";
 
 type MenuItem = { name: string; to: string; desc: string; icon: ReactNode };
-type MenuGroup = { label: string; items: MenuItem[] };
+/** `stack`: render under the previous group in the same desktop column. */
+type MenuGroup = { label: string; items: MenuItem[]; stack?: boolean; /** Category hub the label links to. */ to?: string };
 type Featured = {
   eyebrow: string;
   title: string;
@@ -14,7 +18,8 @@ type Featured = {
   to: string;
   secondary?: { label: string; to: string };
 };
-type MegaMenu = { groups: MenuGroup[]; featured?: Featured };
+/** `dark`: the Deep Tech panel, styled apart from the white Services/Industries panels. */
+type MegaMenu = { groups: MenuGroup[]; featured?: Featured; dark?: boolean };
 
 /* ── Icons (inline, no extra dependency) ───────────────────────── */
 const Icon = ({ children }: { children: ReactNode }) => (
@@ -58,11 +63,35 @@ const icons = {
       <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6" />
     </Icon>
   ),
-  workflow: (
+  search: (
     <Icon>
-      <rect x="3" y="3" width="8" height="8" rx="2" />
-      <path d="M7 11v4a2 2 0 0 0 2 2h4" />
-      <rect x="13" y="13" width="8" height="8" rx="2" />
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.3-4.3M8 11h6M11 8v6" />
+    </Icon>
+  ),
+  flask: (
+    <Icon>
+      <path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3" />
+      <path d="M7 15h10" />
+    </Icon>
+  ),
+  rocket: (
+    <Icon>
+      <path d="M12 15 9 12c1.5-4.5 4.5-8 10-9-1 5.5-4.5 8.5-9 10Z" />
+      <path d="M9 12H5l2-4h4M12 15v4l4-2v-4M5 19c0-1.5 1-3 2.5-3S9 17 9 17s-.5 3-4 2Z" />
+    </Icon>
+  ),
+  handshake: (
+    <Icon>
+      <path d="m11 17 2 2a1.4 1.4 0 0 0 2-2" />
+      <path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2L15 11l-2 1a2 2 0 0 1-2.5-3L13 6.5a3 3 0 0 1 3.5-.5L21 8" />
+      <path d="M3 8l4.5-2.5a3 3 0 0 1 3 .2M3 15l5 5a1.4 1.4 0 0 0 2-2" />
+    </Icon>
+  ),
+  phone: (
+    <Icon>
+      <rect x="5" y="2" width="14" height="20" rx="2" />
+      <path d="M12 18h.01" />
     </Icon>
   ),
   globe: (
@@ -70,12 +99,6 @@ const icons = {
       <circle cx="12" cy="12" r="10" />
       <path d="M2 12h20" />
       <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-    </Icon>
-  ),
-  phone: (
-    <Icon>
-      <rect x="5" y="2" width="14" height="20" rx="2" />
-      <path d="M12 18h.01" />
     </Icon>
   ),
   wifi: (
@@ -152,11 +175,50 @@ const icons = {
 };
 
 /* ── Menu content ──────────────────────────────────────────────── */
+const rdIcons: Record<RDSlug, ReactNode> = {
+  "applied-research-feasibility-studies": icons.search,
+  "rd-prototyping-proof-of-concept": icons.flask,
+  "research-to-production-engineering": icons.rocket,
+  "rd-partnership-embedded-research-teams": icons.handshake,
+};
+
 const menus: Record<MenuKey, MegaMenu> = {
+  deeptech: {
+    dark: true,
+    groups: [
+      {
+        label: "Deep Tech",
+        items: DEEP_TECH_SERVICES.map((s) => ({
+          name: s.name,
+          to: s.path,
+          desc: s.short,
+          icon: (
+            <span style={{ color: s.accent.bright }}>
+              <DeepTechIcon slug={s.icon} />
+            </span>
+          ),
+        })),
+      },
+    ],
+    featured: {
+      eyebrow: "Deep Tech Engineering",
+      title: "Software that sees, simulates and acts.",
+      text: "Computer vision, digital twins, multimodal AI, scientific computing, edge AI and robotics, from feasibility study to production.",
+      cta: "Explore Deep Tech",
+      to: DEEP_TECH_PATH,
+      secondary: { label: "Discuss a deep tech project", to: "/contact" },
+    },
+  },
   services: {
     groups: [
       {
+        label: "Research & Development",
+        to: "/research-development",
+        items: RD_SERVICES.map((s) => ({ name: s.name, to: s.path, desc: s.short, icon: rdIcons[s.slug] })),
+      },
+      {
         label: "AI & Intelligence",
+        to: "/ai-intelligence",
         items: [
           {
             name: "AI-Driven Process Optimization",
@@ -185,36 +247,8 @@ const menus: Record<MenuKey, MegaMenu> = {
         ],
       },
       {
-        label: "Software & Digital",
-        items: [
-          {
-            name: "Custom Software Development",
-            to: "/custom-software-development",
-            desc: "A dedicated team for CRMs, web apps and automation.",
-            icon: icons.code,
-          },
-          {
-            name: "Business Process Management",
-            to: "/solutions/bpm",
-            desc: "Design and automate business workflows.",
-            icon: icons.workflow,
-          },
-          {
-            name: "Business & Corporate Websites",
-            to: "/solutions/websites",
-            desc: "Fast, modern sites that convert.",
-            icon: icons.globe,
-          },
-          {
-            name: "Mobile Apps",
-            to: "/solutions/mobile-apps",
-            desc: "Native and cross-platform iOS and Android.",
-            icon: icons.phone,
-          },
-        ],
-      },
-      {
         label: "Hardware & IoT",
+        to: "/hardware-iot",
         items: [
           {
             name: "IoT Product Development",
@@ -227,6 +261,25 @@ const menus: Record<MenuKey, MegaMenu> = {
             to: "/solutions/product-engineering",
             desc: "Device design, custom PCBs, and embedded systems.",
             icon: icons.cpu,
+          },
+        ],
+      },
+      {
+        label: "Software & Digital",
+        to: "/software-digital",
+        stack: true,
+        items: [
+          {
+            name: "Complex Software Systems Development",
+            to: "/custom-software-development",
+            desc: "Enterprise, SaaS, real-time and cloud-native systems.",
+            icon: icons.code,
+          },
+          {
+            name: "Mobile Apps Development",
+            to: "/solutions/mobile-apps",
+            desc: "Native and cross-platform iOS and Android apps.",
+            icon: icons.phone,
           },
         ],
       },
@@ -367,7 +420,8 @@ export default function Navbar() {
 
   const flat = (k: MenuKey) => menus[k].groups.flatMap((g) => g.items);
   const isActive = (k: MenuKey) =>
-    flat(k).some((i) => i.to === location.pathname);
+    flat(k).some((i) => i.to === location.pathname) ||
+    (k === "deeptech" && location.pathname === DEEP_TECH_PATH);
 
   const openMenu = (k: MenuKey) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -394,7 +448,10 @@ export default function Navbar() {
             : "text-stone-800 hover:text-emerald-700"
         }`}
       >
-        <span>{label}</span>
+        {k === "deeptech" && (
+          <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
+        )}
+        <span className="whitespace-nowrap">{label}</span>
         <svg
           className={`w-3 h-3 transition-transform duration-300 ${on ? "rotate-180" : ""}`}
           fill="none"
@@ -421,7 +478,14 @@ export default function Navbar() {
   const panel = (k: MenuKey) => {
     const menu = menus[k];
     const on = activeMenu === k;
-    const cols = menu.groups.length;
+    // Desktop columns: a group with `stack` joins the previous group's column.
+    const columns = menu.groups.reduce<MenuGroup[][]>((acc, g) => {
+      if (g.stack && acc.length) acc[acc.length - 1].push(g);
+      else acc.push([g]);
+      return acc;
+    }, []);
+    const cols = columns.length;
+    const dark = !!menu.dark;
     return (
       <div
         key={k}
@@ -442,7 +506,11 @@ export default function Navbar() {
             : "clip-path 380ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease-in 80ms",
         }}
       >
-        <div className="bg-white border-t border-stone-100 shadow-[0_30px_60px_-20px_rgba(28,25,23,0.35)]">
+        <div
+          className={`border-t shadow-[0_30px_60px_-20px_rgba(28,25,23,0.35)] ${
+            dark ? "bg-slate-950 border-slate-800" : "bg-white border-stone-100"
+          }`}
+        >
           <div className="max-w-[1200px] mx-auto px-8 xl:px-12 pt-10 pb-16">
             <div
               className="grid gap-x-10 gap-y-8"
@@ -452,7 +520,9 @@ export default function Navbar() {
                   : `repeat(${cols}, minmax(0, 1fr))`,
               }}
             >
-              {menu.groups.map((group, gi) => (
+              {columns.map((column, gi) => (
+                <div key={column[0].label} className="space-y-10">
+                {column.map((group) => (
                 <div
                   key={group.label}
                   className="motion-reduce:!transition-none"
@@ -465,10 +535,21 @@ export default function Navbar() {
                   }}
                 >
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="h-px w-12 bg-emerald-100" />
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-700">
-                      {group.label}
-                    </span>
+                    <div className={`h-px w-12 ${dark ? "bg-emerald-500/40" : "bg-emerald-100"}`} />
+                    {group.to ? (
+                      <Link
+                        to={group.to}
+                        tabIndex={on ? 0 : -1}
+                        className="group/label inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] hover:underline underline-offset-4"
+                      >
+                        <span className={dark ? "text-emerald-400" : "text-emerald-700"}>{group.label}</span>
+                        <span aria-hidden className={`transition-transform group-hover/label:translate-x-0.5 ${dark ? "text-emerald-400" : "text-emerald-700"}`}>→</span>
+                      </Link>
+                    ) : (
+                      <span className={`text-[11px] font-bold uppercase tracking-[0.2em] ${dark ? "text-emerald-400" : "text-emerald-700"}`}>
+                        {group.label}
+                      </span>
+                    )}
                   </div>
                   <ul
                     className={
@@ -487,23 +568,31 @@ export default function Navbar() {
                             className={`group/item flex items-start gap-4 p-3 -mx-3 rounded-sm transition-colors duration-300 ${
                               current
                                 ? "border-emerald-300 border-2"
-                                : "hover:bg-stone-50"
+                                : dark
+                                  ? "hover:bg-white/5"
+                                  : "hover:bg-stone-50"
                             }`}
                           >
                             <span
                               className={`mt-0.5 w-10 h-10 shrink-0 flex rounded-lg items-center justify-center border transition-all duration-300 ${
-                                current
-                                  ? "text-emerald-600 border-stone-100 font-black"
-                                  : "border-stone-100 text-emerald-600 "
+                                dark
+                                  ? "border-white/10 bg-white/5"
+                                  : current
+                                    ? "text-emerald-600 border-stone-100 font-black"
+                                    : "border-stone-100 text-emerald-600 "
                               }`}
                             >
                               {item.icon}
                             </span>
                             <span className="flex flex-col">
-                              <span className="text-[15px] font-semibold text-stone-900 leading-snug group-hover/item:text-emerald-800 transition-colors">
+                              <span
+                                className={`text-[15px] font-semibold leading-snug transition-colors ${
+                                  dark ? "text-white group-hover/item:text-emerald-300" : "text-stone-900 group-hover/item:text-emerald-800"
+                                }`}
+                              >
                                 {item.name}
                               </span>
-                              <span className="text-[13px] text-stone-500  leading-snug mt-1">
+                              <span className={`text-[13px] leading-snug mt-1 ${dark ? "text-slate-400" : "text-stone-500"}`}>
                                 {item.desc}
                               </span>
                             </span>
@@ -512,6 +601,8 @@ export default function Navbar() {
                       );
                     })}
                   </ul>
+                </div>
+                ))}
                 </div>
               ))}
 
@@ -586,7 +677,7 @@ export default function Navbar() {
         }`}
       />
 
-      <div className="relative z-10 w-[98%] max-w-[1800px] px-5 sm:px-8 lg:px-14 xl:px-22 mx-auto flex lg:grid lg:grid-cols-3 justify-between items-center gap-4 bg-white">
+      <div className="relative z-10 w-[98%] max-w-[1800px] px-5 sm:px-8 lg:px-14 xl:px-22 mx-auto flex lg:grid lg:grid-cols-[1fr_auto_1fr] justify-between items-center gap-4 bg-white">
         <div className="flex justify-start">
           <Link
             to="/"
@@ -603,7 +694,8 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <div className="hidden lg:flex items-center justify-center space-x-8 xl:space-x-11">
+        <div className="hidden lg:flex items-center justify-center space-x-6 xl:space-x-10">
+          {trigger("deeptech", "Deep Tech")}
           {trigger("services", "Services")}
           {trigger("solutions", "Industries")}
           {links.map((link) => (
@@ -674,6 +766,7 @@ export default function Navbar() {
       </div>
 
       {/* Desktop mega panels (sit under the bar, above the dim layer) */}
+      {panel("deeptech")}
       {panel("services")}
       {panel("solutions")}
 
@@ -706,7 +799,7 @@ export default function Navbar() {
               </div>
 
               <div className="flex flex-col px-4 py-5 space-y-1">
-                {(["services", "solutions"] as MenuKey[]).map((k, idx) => (
+                {(["deeptech", "services", "solutions"] as MenuKey[]).map((k, idx) => (
                   <div key={k}>
                     <button
                       onClick={() =>
@@ -719,7 +812,7 @@ export default function Navbar() {
                     >
                       <span className="flex items-center justify-between">
                         <span>
-                          {k === "services" ? "Services" : "Solutions"}
+                          {k === "deeptech" ? "Deep Tech" : k === "services" ? "Services" : "Industries"}
                         </span>
                         <span
                           className={`text-emerald-600 transition-transform duration-300 text-base leading-none ${
@@ -733,11 +826,30 @@ export default function Navbar() {
 
                     {mobileSection === k && (
                       <div className="ml-4 pl-4 pb-2 border-l border-emerald-100">
+                        {k === "deeptech" && (
+                          <Link
+                            to={DEEP_TECH_PATH}
+                            onClick={closeMobile}
+                            className="nb-sans block px-4 pt-3 pb-1 text-[11px] sm:text-base font-bold text-emerald-700 hover:text-emerald-900"
+                          >
+                            {DEEP_TECH_HUB.title} overview →
+                          </Link>
+                        )}
                         {menus[k].groups.map((g) => (
                           <div key={g.label} className="mb-2">
-                            <p className="nb-sans px-4 pt-3 pb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                              {g.label}
-                            </p>
+                            {g.to ? (
+                              <Link
+                                to={g.to}
+                                onClick={closeMobile}
+                                className="nb-sans block px-4 pt-3 pb-1 text-[9px] font-bold uppercase tracking-[0.2em]"
+                              >
+                                <span className="text-emerald-700">{g.label} →</span>
+                              </Link>
+                            ) : (
+                              <p className="nb-sans px-4 pt-3 pb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                                {g.label}
+                              </p>
+                            )}
                             {g.items.map((item, i) => (
                               <Link
                                 key={item.to}

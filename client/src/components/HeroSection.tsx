@@ -23,145 +23,77 @@ type HeroSlide = {
   h1?: boolean;
 };
 
-// Grouped like the Solutions menu: AI & Intelligence → Hardware & IoT → Software & Digital.
-// The homepage <h1> stays on the Custom Software slide (main service keyword) via `h1: true`.
+// One slide per service category, in menu order. Photos in public/hero6/ are 4:5 WebP (1000×1250),
+// converted from the Canva originals. The homepage <h1> sits on the first slide via `h1: true`.
+const SLIDE_LAYOUT = {
+  // 4:5 artwork (1000×1250) at the full width of the image column. No padding on
+  // this box: aspect-ratio includes padding, which would make object-cover crop the sides.
+  maxWidthClass: "w-full mt-0 lg:mt-10 md:max-w-lg lg:max-w-none xl:max-w-[540px]",
+  aspectClass: "aspect-[4/5]",
+  titleSizeClass: "text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[4rem] xl:text-[5.2rem] 2xl:text-[6rem]",
+};
+
 const heroSlides: HeroSlide[] = [
-  // ── AI & Intelligence ──
   {
-    id: "07",
-    titleTop: "AI-Driven",
-    titleHighlight: "Process",
-    titleOutline: "Optimization.",
+    id: "deep-tech",
+    titleTop: "Deep Tech",
+    titleHighlight: "Engineering",
+    titleOutline: "Services.",
     description:
-      "AI-powered operational intelligence that helps businesses understand what is happening, predict what comes next, and optimize complex operational decisions.",
-    image: "/hero3/ai-optimization.jpg",
-    maxWidthClass: "w-full px-4 mt-0 lg:mt-12 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.4rem]",
-    path: "/solutions/ai-process-optimization",
-  },
-  {
-    id: "08",
-    titleTop: "Autonomous",
-    titleHighlight: "Decision",
-    titleOutline: "Intelligence.",
-    description:
-      "Intelligent decision systems that continuously observe operations, evaluate conditions, optimize actions, and adapt through real-time feedback.",
-    image: "/hero3/autonomous-decision.jpg",
-    maxWidthClass: "w-full px-4 lg:mt-16 mt-0 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.4rem]",
-    path: "/solutions/autonomous-decision-intelligence",
-  },
-  {
-    id: "01",
-    titleTop: "AI-Powered",
-    titleHighlight: "CRM",
-    titleOutline: "Optimization.",
-    description:
-      "AI agents inside Salesforce, HubSpot, Zoho CRM and Pipedrive that qualify leads, follow up, prevent churn and forecast revenue.",
-    image: "/hero3/crm5.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6  md:max-w-lg lg:max-w-lg",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6rem]",
-    path: "/solutions/ai-crm-optimization",
-    alt: "AI-powered CRM optimization dashboard",
-  },
-  {
-    id: "02",
-    titleTop: "AI Agents &",
-    titleHighlight: "AI Chatbots",
-    titleOutline: "Solutions.",
-    description:
-      "Intelligent AI agents and chatbots that automate support, sales, and internal operations with precision.",
-    image: "/hero3/ai5.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:mt-4 mt-0 lg:max-w-lg",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
-    path: "/solutions/ai-agents"
-  },
-  // ── Hardware & IoT ──
-  {
-    id: "06",
-    titleTop: "IoT & Embedded",
-    titleHighlight: " Systems",
-    titleOutline: "Development.",
-    description:
-      "Connected devices and custom-built software that turn physical hardware into intelligent, data-driven systems.",
-    image: "/hero3/iot5.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-lg",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.1rem]",
-    path: "/solutions/iot-product-development"
-  },
-  {
-    id: "09",
-  titleTop: "Product",
-  titleHighlight: "Engineering",
-  titleOutline: "& Embedded Systems.",
-    description:
-      "From product design and PCB engineering to embedded systems and intelligent connected products.",
-    image: "/hero3/product-engineering.jpg",
-    maxWidthClass: "w-full px-4 lg:mt-16 mt-0 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.1rem]",
-    path: "/solutions/product-engineering"
-  },
-  // ── Software & Digital ──
-  {
-    id: "10",
-    titleTop: "Custom",
-    titleHighlight: "Software",
-    titleOutline: "Development.",
-    description:
-      "Custom CRMs, web apps, portals and AI automation for growing businesses worldwide — built first, with no upfront payment.",
-    image: "/hero3/crm5.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
-    path: "/custom-software-development",
-    alt: "Custom CRM and business software dashboard built for a growing company",
+      "Computer vision, digital twins, multimodal AI, scientific computing, edge AI and robotics: software that sees, simulates, understands and acts.",
+    image: "/hero6/deep-tech.webp",
+    alt: "Engineer holding a tablet, surrounded by deep tech visuals: machine vision on a circuit board, a building digital twin, flow simulation, multimodal AI and an autonomous robot",
+    path: "/deep-tech",
     h1: true,
+    ...SLIDE_LAYOUT,
   },
   {
-    id: "03",
-    titleTop: "Business",
-    titleHighlight: "Process",
-    titleOutline: "Management.",
+    id: "research-development",
+    titleTop: "Research &",
+    titleHighlight: "Development",
+    titleOutline: "Services.",
     description:
-      "Streamline operations with BPM systems built for efficiency, visibility, and long-term growth.",
-    image: "/hero3/bpm5.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-xl",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto lg:pt-2",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
-    path: "/solutions/bpm"
+      "Feasibility studies, prototypes, research-to-production engineering and long-term R&D partnerships, from the first research question to a deployed system.",
+    image: "/hero6/research-development.webp",
+    alt: "Researcher examining a prototype circuit board beside a lab flask and laptop, surrounded by experiment charts and data",
+    path: "/research-development",
+    ...SLIDE_LAYOUT,
   },
   {
-    id: "04",
-    titleTop: "Business &",
-    titleHighlight: "Corporate",
-    titleOutline: "Websites.",
+    id: "ai-intelligence",
+    titleTop: "AI &",
+    titleHighlight: "Intelligence",
+    titleOutline: "Services.",
     description:
-      "High-end corporate websites crafted to communicate trust, clarity, and brand authority.",
-    image: "/hero3/web3.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-xl xl:max-w-2xl",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
-    path: "/solutions/websites"
+      "AI-driven process optimization, autonomous decision intelligence, AI-powered CRM optimization and AI agents that forecast, decide and act on your operations.",
+    image: "/hero6/ai-intelligence.webp",
+    alt: "Business leader pointing at AI interfaces: a process optimization loop, a forecast chart, a CRM funnel and an AI agent chat",
+    path: "/ai-intelligence",
+    ...SLIDE_LAYOUT,
   },
   {
-    id: "05",
-    titleTop: "Mobile",
-    titleHighlight: "App",
-    titleOutline: "Development.",
+    id: "hardware-iot",
+    titleTop: "Hardware &",
+    titleHighlight: "IoT",
+    titleOutline: "Services.",
     description:
-      "iOS and Android apps for your customers, staff and field teams, built in Flutter or React Native and connected to your systems.",
-    image: "/hero3/app.jpg",
-    maxWidthClass: "w-full px-4 sm:px-6 md:max-w-lg lg:max-w-md",
-    aspectClass: "aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3]",
-    titleSizeClass: "text-5xl md:text-7xl lg:text-[6.5rem]",
-    path: "/solutions/mobile-apps",
-    alt: "Business mobile app for iOS and Android on a smartphone",
+      "IoT product development and product engineering: connected devices, custom PCBs, embedded systems and firmware, from concept to market-ready hardware.",
+    image: "/hero6/hardware-iot.webp",
+    alt: "Hardware engineer inspecting a PCB beside a soldering iron, wireless sensor nodes and a gateway, with an enclosure exploded view and cloud dashboard",
+    path: "/hardware-iot",
+    ...SLIDE_LAYOUT,
+  },
+  {
+    id: "software-digital",
+    titleTop: "Software &",
+    titleHighlight: "Digital",
+    titleOutline: "Services.",
+    description:
+      "Complex software systems and iOS and Android apps: enterprise platforms, SaaS products, real-time systems and mobile apps built to scale.",
+    image: "/hero6/software-digital.webp",
+    alt: "Developer with a laptop and smartphone, surrounded by a web dashboard, mobile app screens and a cloud services architecture",
+    path: "/software-digital",
+    ...SLIDE_LAYOUT,
   },
 ];
 

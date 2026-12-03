@@ -84,7 +84,7 @@ export const tourismOutline: PageOutline = {
   },
   related: [
     '/solutions/travel-agency-software',
-    '/solutions/websites',
+    '/custom-software-development',
     '/solutions/ai-agents',
     '/solutions/mobile-apps',
   ],
@@ -210,7 +210,7 @@ export const travelAgencyOutline: PageOutline = {
   },
   related: [
     '/industries/tourism-hospitality',
-    '/solutions/websites',
+    '/custom-software-development',
     '/solutions/ai-agents',
   ],
   faq: [

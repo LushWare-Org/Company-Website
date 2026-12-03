@@ -1,90 +1,106 @@
+import { Fragment } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import DeepTechIcon from "./DeepTechIcon";
+import { DEEP_TECH_PATH, DEEP_TECH_SERVICES, type DeepTechSlug } from "@/data/deepTech";
+
+type Category = "Deep Tech" | "Software & Digital" | "AI & Intelligence" | "Hardware & IoT";
 
 interface Service {
-  number: string;
+  id: string;
+  category: Category;
   title: string;
   desc: string;
   tags: string[];
   to?: string;
   color: string;
+  Icon: () => React.ReactElement;
 }
 
+const deepTechIcon = (slug: DeepTechSlug) => () => <DeepTechIcon slug={slug} className="w-full h-full" />;
+
+// Grouped by service category; Deep Tech first. AI & Intelligence and
+// Hardware & IoT cards are unchanged.
 const servicesData: Service[] = [
+  ...DEEP_TECH_SERVICES.map(
+    (s): Service => ({
+      id: s.slug,
+      category: "Deep Tech",
+      title: s.name,
+      desc: s.short,
+      tags: s.hero.tags.slice(0, 2),
+      to: s.path,
+      color: "group-hover:text-emerald-600",
+      Icon: deepTechIcon(s.icon),
+    }),
+  ),
   {
-    number: "01",
-    title: "Product Development",
-    desc: "We build strong software products from idea to launch, designed to grow with your business and users.",
-    tags: ["SaaS Architecture", "Product Strategy"],
-    color: "group-hover:text-emerald-600",
-  },
-  {
-    number: "02",
-    title: "Custom Software Development",
-    desc: "Custom CRMs, web apps, portals and internal tools made for your company, helping you save time, reduce cost, and work smarter.",
-    tags: ["Custom CRM", "Legacy Migration"],
+    id: "02",
+    category: "Software & Digital",
+    title: "Complex Software Systems Development",
+    desc: "Enterprise systems, SaaS platforms, real-time web applications and APIs, engineered on scalable, cloud-native architectures.",
+    tags: ["Enterprise & SaaS", "Distributed Systems"],
     to: "/custom-software-development",
     color: "group-hover:text-emerald-600",
+    Icon: CustomDevIconRef,
   },
   {
-    number: "03",
-    title: "Mobile App Development",
-    desc: "iOS and Android apps for customers, staff and field teams, built for smooth performance and great user experience.",
+    id: "03",
+    category: "Software & Digital",
+    title: "Mobile Apps Development",
+    desc: "iOS and Android apps for customers, staff and field teams, built for smooth performance and connected to your systems.",
     tags: ["Flutter & React Native", "iOS & Android"],
     to: "/solutions/mobile-apps",
     color: "group-hover:text-emerald-600",
+    Icon: MobileDevIconRef,
   },
   {
-    number: "04",
-    title: "Web Development",
-    desc: "Modern websites and web apps that look great, load fast, and help your business attract more customers.",
-    tags: ["Fullstack JS", "SEO Optimized"],
-    color: "group-hover:text-emerald-600",
-  },
-  {
-    number: "05",
-    title: "Cloud System Development",
-    desc: "Secure cloud-based systems that manage your data, improve operations, and support business automation.",
-    tags: ["AWS/Azure", "Process Automation"],
-    color: "group-hover:text-emerald-600",
-  },
-  {
-    number: "06",
+    id: "06",
+    category: "AI & Intelligence",
     title: "AI Based Development",
     desc: "AI-powered tools and smart systems that help automate tasks, improve decisions, and boost efficiency.",
     tags: ["Gen AI", "Neural Workflows"],
     color: "group-hover:text-emerald-600",
+    Icon: AIDevIconRef,
   },
   {
-    number: "07",
+    id: "07",
+    category: "AI & Intelligence",
     title: "AI-Driven Process Optimization",
     desc: "Forecast, simulate, and optimize operations.",
     tags: ["Forecasting", "Operational Optimization"],
     to: "/solutions/ai-process-optimization",
     color: "group-hover:text-emerald-600",
+    Icon: ProductDevIconRef,
   },
   {
-    number: "08",
+    id: "08",
+    category: "AI & Intelligence",
     title: "Autonomous Decision Intelligence",
     desc: "Governed systems that decide and act.",
     tags: ["Decision Systems", "Governed Automation"],
     to: "/solutions/autonomous-decision-intelligence",
     color: "group-hover:text-emerald-600",
+    Icon: AIDevIconRef,
   },
   {
-    number: "13",
+    id: "13",
+    category: "Hardware & IoT",
     title: "IoT Product Development",
     desc: "Connect devices and monitor them remotely.",
     tags: ["Connected Devices", "Remote Monitoring"],
     to: "/solutions/iot-product-development",
     color: "group-hover:text-emerald-600",
+    Icon: CloudDevIconRef,
   },
   {
-    number: "14",
+    id: "14",
+    category: "Hardware & IoT",
     title: "Product Engineering",
     desc: "Device design, custom PCBs, and embedded systems.",
     tags: ["Custom PCBs", "Embedded Systems"],
     to: "/solutions/product-engineering",
     color: "group-hover:text-emerald-600",
+    Icon: CustomDevIconRef,
   },
 ];
 
@@ -216,132 +232,6 @@ const CustomDevIcon = () => (
   </svg>
 );
 
-const MobileDevIcon = () => (
-  <svg
-    viewBox="0 0 64 64"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-full h-full"
-  >
-    <rect
-      x="16"
-      y="4"
-      width="32"
-      height="56"
-      rx="6"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M16 14H48"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M16 50H48"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <circle cx="32" cy="55" r="2" fill="currentColor" />
-    <path
-      d="M25 8H39"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      opacity="0.5"
-    />
-    <rect
-      x="22"
-      y="20"
-      width="20"
-      height="14"
-      rx="3"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <path
-      d="M26 38H38"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      opacity="0.5"
-    />
-    <path
-      d="M26 42H34"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      opacity="0.5"
-    />
-    <path
-      d="M29 24L27 27H30L28 31"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M34 24V31"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
-    <path
-      d="M34 27H37"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const WebDevIcon = () => (
-  <svg
-    viewBox="0 0 64 64"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-full h-full"
-  >
-    <circle cx="32" cy="32" r="26" stroke="currentColor" strokeWidth="2.5" />
-    <path
-      d="M32 6C32 6 22 18 22 32C22 46 32 58 32 58"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M32 6C32 6 42 18 42 32C42 46 32 58 32 58"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M6 32H58"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M9 20H55"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      opacity="0.5"
-    />
-    <path
-      d="M9 44H55"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      opacity="0.5"
-    />
-    <circle cx="32" cy="32" r="4" fill="currentColor" />
-  </svg>
-);
-
 const CloudDevIcon = () => (
   <svg
     viewBox="0 0 64 64"
@@ -378,6 +268,17 @@ const CloudDevIcon = () => (
     <circle cx="20" cy="44" r="2" fill="currentColor" />
     <circle cx="28" cy="44" r="2" fill="currentColor" />
     <circle cx="36" cy="44" r="2" fill="currentColor" />
+  </svg>
+);
+
+const MobileDevIcon = () => (
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <rect x="16" y="4" width="32" height="56" rx="6" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M16 14H48M16 50H48" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="32" cy="55" r="2" fill="currentColor" />
+    <path d="M25 8H39" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+    <rect x="22" y="20" width="20" height="14" rx="3" stroke="currentColor" strokeWidth="2" />
+    <path d="M26 38H38M26 42H34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
   </svg>
 );
 
@@ -449,18 +350,22 @@ const AIDevIcon = () => (
   </svg>
 );
 
-const iconMap = {
-  "01": ProductDevIcon,
-  "02": CustomDevIcon,
-  "03": MobileDevIcon,
-  "04": WebDevIcon,
-  "05": CloudDevIcon,
-  "06": AIDevIcon,
-  "07": ProductDevIcon,
-  "08": AIDevIcon,
-  "13": CloudDevIcon,
-  "14": CustomDevIcon,
-};
+// The icon components above are declared after servicesData; these wrappers resolve them at render time.
+function CustomDevIconRef() {
+  return <CustomDevIcon />;
+}
+function AIDevIconRef() {
+  return <AIDevIcon />;
+}
+function ProductDevIconRef() {
+  return <ProductDevIcon />;
+}
+function MobileDevIconRef() {
+  return <MobileDevIcon />;
+}
+function CloudDevIconRef() {
+  return <CloudDevIcon />;
+}
 
 export default function ServicesSection() {
   const navigate = useNavigate();
@@ -512,23 +417,23 @@ export default function ServicesSection() {
               <h2 className="svc-serif text-4xl sm:text-6xl lg:text-5xl xl:text-[4.0rem] leading-[1.1] font-normal tracking-tight text-slate-900 mb-6 lg:mb-6">
                 <span className="svc-serif block lg:whitespace-nowrap">Our Specialized</span>
                 <span className="font-normal block lg:whitespace-nowrap text-emerald-600">
-                  Software Solutions.
+                  Engineering Services.
                 </span>
               </h2>
 
               {/* Description */}
               <p className="svc-sans text-slate-700 text-lg font-light leading-relaxed mb-8 max-w-xs mx-auto lg:mx-0 lg:max-w-none">
-Tailored software solutions designed to streamline operations, solve complex business challenges, and accelerate growth through intelligent technology built around your unique goals.
+Deep tech engineering in computer vision, simulation, multimodal AI, scientific computing, edge AI and robotics, alongside AI, hardware and complex software systems built around your goals.
               </p>
 
               {/* CTA Button */}
               <button
-                onClick={() => navigate("/industries/tourism-hospitality")}
+                onClick={() => navigate(DEEP_TECH_PATH)}
                 className="svc-sweep-btn svc-sans cursor-pointer group relative overflow-hidden h-12 px-9 bg-slate-900 transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(0,0,0,0.15)]"
               >
                 <span className="relative z-10 flex items-center gap-2.5">
                   <span className="text-white text-[10px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-300">
-                    View All Solutions
+                    Explore Deep Tech
                   </span>
                   <svg
                     className="w-3.5 h-3.5 text-white transition-transform duration-500 group-hover:translate-x-1.5"
@@ -550,15 +455,16 @@ Tailored software solutions designed to streamline operations, solve complex bus
 
           {/* ── Service Cards ── */}
           <div className="lg:w-[60%] space-y-8 sm:space-y-6 lg:mt-0 md:mt-8 mt-4 px-0 md:px-12 lg:px-0 lg:space-y-14">
-            {servicesData.map((service) => {
-              const IconComponent =
-                iconMap[service.number as keyof typeof iconMap];
+            {servicesData.map((service, index) => {
+              const IconComponent = service.Icon;
+              const number = String(index + 1).padStart(2, "0");
+              const firstInCategory = index === 0 || servicesData[index - 1].category !== service.category;
               const cardContent = (
                 <div className="p-8 sm:p-8 md:p-10 relative z-10">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 lg:gap-14">
                     <div className="flex sm:flex-col items-center gap-4 sm:gap-0 flex-shrink-0">
                       <span className="text-xs font-bold text-slate-300 tracking-widest sm:hidden">
-                        {service.number}
+                        {number}
                       </span>
                       {IconComponent && (
                         <div className="relative flex-shrink-0">
@@ -573,11 +479,11 @@ Tailored software solutions designed to streamline operations, solve complex bus
                     <div className="space-y-3 sm:space-y-4 flex-1 min-w-0">
                       <div className="space-y-1">
                         <span className="hidden sm:block text-xs font-bold text-slate-300 tracking-widest mb-1">
-                          {service.number}
+                          {number}
                         </span>
-                        <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight leading-tight">
+                        <h4 className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight leading-tight">
                           {service.title}
-                        </h3>
+                        </h4>
                       </div>
                       <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
                         {service.desc}
@@ -614,18 +520,23 @@ Tailored software solutions designed to streamline operations, solve complex bus
               );
               const cardClassName = "group relative bg-white border border-slate-300 rounded-2xl sm:rounded-3xl transition-all duration-500 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] overflow-hidden";
 
-              return service.to ? (
-                <Link
-                  key={service.number}
-                  to={service.to}
-                  className={`${cardClassName} block w-full text-left`}
-                >
+              const card = service.to ? (
+                <Link to={service.to} className={`${cardClassName} block w-full text-left`}>
                   {cardContent}
                 </Link>
               ) : (
-                <div key={service.number} className={cardClassName}>
-                  {cardContent}
-                </div>
+                <div className={cardClassName}>{cardContent}</div>
+              );
+              return (
+                <Fragment key={service.id}>
+                  {firstInCategory && (
+                    <h3 className="svc-sans flex items-center gap-3 pt-4 text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">
+                      <span aria-hidden className="h-px w-8 bg-emerald-600" />
+                      {service.category}
+                    </h3>
+                  )}
+                  {card}
+                </Fragment>
               );
             })}
           </div>

@@ -52,7 +52,7 @@ const MobileApps: React.FC = () => {
             <div className="mob-fadeUp flex items-center justify-center gap-3 mb-7">
               <div className="h-px w-8 bg-emerald-600" />
               <div className="px-3 py-1 border border-emerald-600 text-[10px] font-bold text-emerald-700 uppercase tracking-[0.22em]">
-                Mobile Applications
+                Mobile Apps Development
               </div>
               <div className="h-px w-8 bg-emerald-600" />
             </div>

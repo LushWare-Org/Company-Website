@@ -8,12 +8,18 @@ import {
 } from "lucide-react";
 import { PAGE_LINKS, type PagePath } from "@/data/links";
 import { MARKETS } from "@/data/markets";
+import { DEEP_TECH_SERVICES } from "@/data/deepTech";
+import { RD_SERVICES } from "@/data/rdServices";
 import { openCookieSettings } from "@/lib/consent";
 
 type FooterGroup = { label: string; regions: string; links: PagePath[] };
 
 /** Footer link columns by target market (regions from src/data/markets.ts). */
 const FOOTER_COLUMNS: FooterGroup[][] = [
+  [
+    { label: "Deep Tech", regions: "Worldwide", links: DEEP_TECH_SERVICES.map((s) => s.path) },
+    { label: "Research & Development", regions: "Worldwide", links: RD_SERVICES.map((s) => s.path) },
+  ],
   [
     {
       label: MARKETS.trades.label,
@@ -50,8 +56,6 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
         "/custom-software-development",
         "/solutions/ai-crm-optimization",
         "/solutions/ai-agents",
-        "/solutions/bpm",
-        "/solutions/websites",
         "/solutions/mobile-apps",
       ],
     },
@@ -218,7 +222,7 @@ export default function Footer() {
         </div>
 
         {/* Links Grid — grouped by target market */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-10 md:gap-y-16 gap-x-6 md:gap-x-8 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-y-10 md:gap-y-16 gap-x-6 md:gap-x-8 pb-8">
           {FOOTER_COLUMNS.map((column, ci) => (
             <div key={ci} className="space-y-8">
               {column.map((group) => (

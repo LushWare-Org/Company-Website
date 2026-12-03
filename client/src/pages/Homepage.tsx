@@ -5,7 +5,6 @@ import ValueCard from "../components/ValueCard";
 import HeroSection from "@/components/HeroSection";
 import JoinSection from "@/components/JoinSection";
 import ServicesSection from "@/components/ServicesSection";
-import WebKitSection from "@/components/WebKitSection";
 
 export default function Homepage() {
 
@@ -140,7 +139,7 @@ export default function Homepage() {
                   {/* CTA */}
                   <div className="flex items-center justify-center lg:justify-start">
                     <Link
-                      to="/solutions/digital-twins"
+                      to="/deep-tech/digital-twins-simulation-engineering"
                       className="group relative inline-flex items-center gap-3 px-8 py-4 bg-slate-900 text-white text-[10px] font-bold uppercase tracking-[0.18em] overflow-hidden transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(0,0,0,0.12)] active:scale-[0.98]"
                       style={{ color: "#ffffff" }}
                     >
@@ -294,7 +293,6 @@ export default function Homepage() {
           </div>
         </section>
 
-        <WebKitSection />
         {/* <GlobalPresence /> */}
         <ServicesSection />
 

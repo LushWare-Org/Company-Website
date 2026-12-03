@@ -2,6 +2,9 @@
 // (OutlineClose / page components) and the FAQPage JSON-LD (src/seo/routes.ts),
 // so the two can't drift apart.
 
+import { DEEP_TECH_SERVICES } from './deepTech'
+import { RD_SERVICES } from './rdServices'
+import { CATEGORIES } from './categories'
 import { MARKETS } from './markets'
 import { OUTLINES } from './outlines'
 import type { PageOutline } from './outlines/types'
@@ -20,6 +23,9 @@ export function pageFaq(o: PageOutline): Faq[] {
 
 const ROUTE_FAQ: Record<string, Faq[]> = {
   ...PAGE_FAQS,
+  ...Object.fromEntries(DEEP_TECH_SERVICES.map((s) => [s.path, s.faq])),
+  ...Object.fromEntries(RD_SERVICES.map((s) => [s.path, s.faq])),
+  ...Object.fromEntries(CATEGORIES.map((c) => [c.path, c.faq])),
   ...Object.fromEntries(OUTLINES.map((o) => [o.path, pageFaq(o)])),
 }
 

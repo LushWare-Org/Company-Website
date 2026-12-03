@@ -5,29 +5,15 @@
 // src/components/blog/editor/extensions.ts); projects named here must be real
 // ones from client/src/data/work.ts.
 
-const SITE = (process.env.BLOG_SEED_SITE_URL || "https://lushware.net").replace(/\/$/, "");
-const img = (path) => `${SITE}${path}`;
-
-const ul = (...items) => `<ul>${items.map((i) => `<li><p>${i}</p></li>`).join("")}</ul>`;
-const ol = (...items) => `<ol>${items.map((i) => `<li><p>${i}</p></li>`).join("")}</ol>`;
-const tasks = (...items) =>
-  `<ul data-type="taskList">${items
-    .map((i) => `<li data-type="taskItem" data-checked="false"><label><input type="checkbox"><span></span></label><div><p>${i}</p></div></li>`)
-    .join("")}</ul>`;
-const table = (head, rows) =>
-  `<table><tbody><tr>${head.map((h) => `<th><p>${h}</p></th>`).join("")}</tr>${rows
-    .map((r) => `<tr>${r.map((c) => `<td><p>${c}</p></td>`).join("")}</tr>`)
-    .join("")}</tbody></table>`;
-const callout = (variant, html) => `<div class="callout callout-${variant}"><p>${html}</p></div>`;
-const figure = ({ src, alt, caption, align = "center", width = 100 }) =>
-  `<figure class="blog-figure align-${align}" style="width:${width}%" data-align="${align}" data-width="${width}"><img src="${src}" alt="${alt}">${
-    caption ? `<figcaption>${caption}</figcaption>` : ""
-  }</figure>`;
-const ext = (href, text) => `<a href="${href}" target="_blank">${text}</a>`;
+const { img, ul, ol, tasks, table, callout, figure, ext } = require("./blogSeedHelpers");
+// Deep Tech articles come first so they are dated newest when seeded.
+const deepTechPosts = [...require("./blogSeedPostsDeepTech1"), ...require("./blogSeedPostsDeepTech2")];
 
 const author = { name: "LushWare Team", role: "Software Engineering" };
 
 module.exports = [
+  ...deepTechPosts,
+
   /* ── Trades (US · CA · AU · NZ) ─────────────────────────────────── */
   {
     title: "HVAC Maintenance Agreements: How to Sell, Schedule and Renew Them",
@@ -567,7 +553,7 @@ module.exports = [
       ),
       `<p>A score of 8 or more points towards custom software. Below 5, start with off-the-shelf. In between, look for a packaged product you can extend with custom modules or integrations.</p>`,
       `<h2>Getting started</h2>`,
-      `<p>The custom software vs off-the-shelf decision does not have to be all or nothing. Many of the systems we build sit alongside tools our clients already like, connecting them and filling the gaps. That might be a <a href="/solutions/bpm">workflow and approvals system</a>, an <a href="/solutions/ai-agents">AI agent</a> that answers repetitive enquiries, or a <a href="/solutions/mobile-apps">mobile app</a> for your field team. The aim is the same: fewer workarounds and more time for real work.</p>`,
+      `<p>The custom software vs off-the-shelf decision does not have to be all or nothing. Many of the systems we build sit alongside tools our clients already like, connecting them and filling the gaps. That might be a <a href="/custom-software-development">workflow and approvals system</a>, an <a href="/solutions/ai-agents">AI agent</a> that answers repetitive enquiries, or a <a href="/solutions/mobile-apps">mobile app</a> for your field team. The aim is the same: fewer workarounds and more time for real work.</p>`,
       `<p>LushWare offers <a href="/custom-software-development">custom software development</a> for growing businesses worldwide. <a href="/contact">Book a free discovery call</a> and we will tell you honestly whether building makes sense for you.</p>`,
     ].join(""),
   },
@@ -661,7 +647,7 @@ module.exports = [
       ),
       `<h2>Getting a realistic number</h2>`,
       `<p>The fastest route to an honest figure is a short discovery conversation about one workflow: who uses it, what goes in, what comes out and which systems it touches. From that, a good team can scope a first version and tell you what it costs to build and to run.</p>`,
-      `<p>LushWare offers <a href="/custom-software-development">custom software development</a> for growing businesses worldwide, from <a href="/solutions/bpm">workflow and approval systems</a> to <a href="/solutions/mobile-apps">mobile apps</a> and <a href="/solutions/ai-agents">AI automation</a>. There is no upfront payment: we build the first version, and you continue on a managed pay-as-you-go plan only if it fits. <a href="/contact">Tell us about the process you want to fix</a>.</p>`,
+      `<p>LushWare offers <a href="/custom-software-development">custom software development</a> for growing businesses worldwide, from <a href="/custom-software-development">workflow and approval systems</a> to <a href="/solutions/mobile-apps">mobile apps</a> and <a href="/solutions/ai-agents">AI automation</a>. There is no upfront payment: we build the first version, and you continue on a managed pay-as-you-go plan only if it fits. <a href="/contact">Tell us about the process you want to fix</a>.</p>`,
     ].join(""),
   },
   {
