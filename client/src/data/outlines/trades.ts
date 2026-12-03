@@ -249,6 +249,6 @@ export const hvacOutline: PageOutline = {
     heading: 'Get ready for peak season now',
     text: 'Show us how you schedule tune-ups and emergency calls today, and we will map it into HVAC software built around your business.',
   },
-  inquiry: { topic: 'HVAC / MEP Service Software', industry: 'HVAC / MEP' },
+  inquiry: { topic: 'HVAC / MEP Field Service Management Software', industry: 'HVAC / MEP' },
 }
 

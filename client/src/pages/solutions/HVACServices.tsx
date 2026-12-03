@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import ValueCard from "@/components/ValueCard";
 import InquiryForm from "@/components/InquiryForm";
+import SolutionBlueprint from "@/components/SolutionBlueprint";
 import SolutionTopicStepper from "@/components/SolutionTopicStepper";
 import { OutlineClose, OutlineProblems, WhoItsFor } from "@/components/PageOutline";
 import { hvacOutline } from "@/data/outlines/trades";
@@ -318,10 +319,10 @@ export default function HVACServices() {
 
                   <h1 className="hvac-hero-line hvac-serif text-5xl sm:text-6xl md:text-8xl xl:text-7xl font-normal text-slate-950 leading-[0.8]  mb-8">
                     HVAC / MEP <br />
-                    <span className="text-emerald-600">Service Software</span>
+                    <span className="text-emerald-600">Field Service</span>
                     <br />
                     <span className="text-slate-900 hvac-serif">
-                      for Contractors.
+                      Management Software.
                     </span>
                   </h1>
 
@@ -551,6 +552,9 @@ export default function HVACServices() {
               </div>
             </div>
           </div>
+
+          {/* ── HOW IT WORKS ─────────────────────────── */}
+          <SolutionBlueprint solution="fieldService" className="block max-w-7xl mx-auto px-4 md:px-6 mb-20 md:mb-32" />
 
           {/* ── ONE PLATFORM, EVERY MEP TRADE ────────── */}
           <div className="max-w-7xl mx-auto px-2 md:px-6 pt-4 mb-20 md:mb-32">

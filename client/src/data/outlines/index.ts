@@ -2,8 +2,9 @@ import { commercialMepOutline } from './commercialMep'
 import { constructionOutline } from './construction'
 import { industrialMepOutline } from './industrialMep'
 import { growingBusinessesOutline } from './growingBusinesses'
+import { maintenanceOutline } from './maintenance'
 import { aiCrmOutline } from './crm'
-import { logisticsOutline, manufacturingOutline, oeeOutline, predictiveMaintenanceOutline, warehouseOutline } from './industrial'
+import { logisticsOutline, manufacturingOutline, momOutline, predictiveMaintenanceOutline, warehouseOutline } from './industrial'
 import { aiAgentsOutline, customSoftwareOutline, mobileAppsOutline } from './smb'
 import { tourismOutline, travelAgencyOutline } from './tourism'
 import { fieldServiceOutline, hvacOutline } from './trades'
@@ -19,7 +20,8 @@ export const OUTLINES: PageOutline[] = [
   growingBusinessesOutline,
   manufacturingOutline,
   predictiveMaintenanceOutline,
-  oeeOutline,
+  momOutline,
+  maintenanceOutline,
   logisticsOutline,
   warehouseOutline,
   tourismOutline,

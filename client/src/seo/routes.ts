@@ -31,6 +31,8 @@ export const REDIRECTS = [
   // Removed Software & Digital services (BPM, corporate websites) → Complex Software Systems Development.
   { from: '/solutions/bpm', to: '/custom-software-development' },
   { from: '/solutions/websites', to: '/custom-software-development' },
+  // OEE monitoring is now a module of manufacturing operations management.
+  { from: '/solutions/oee-monitoring', to: '/solutions/manufacturing-operations-management' },
 ]
 
 export const ORGANIZATION = {
@@ -141,12 +143,22 @@ export const ROUTES: RouteSeo[] = [
   },
   {
     path: '/solutions/hvac-mep-service-software',
-    title: 'HVAC / MEP Service Software — Dispatch, Maintenance & Invoicing | LushWare',
+    title: 'HVAC / MEP Field Service Management Software — Dispatch & Invoicing | LushWare',
     description:
       'HVAC and MEP service software for heating, cooling and building services contractors in the US, Canada, Australia and NZ: scheduling, dispatch, maintenance agreements, refrigerant records, quotes and invoices.',
-    service: 'HVAC and MEP Field Service Software',
+    service: 'HVAC and MEP Field Service Management Software',
     market: 'trades',
     breadcrumb: [fieldService],
+    priority: 0.8,
+  },
+  {
+    path: '/solutions/hvac-mep-maintenance-management',
+    title: 'HVAC / MEP Maintenance Management Software — Assets, PPM & SLAs | LushWare',
+    description:
+      'HVAC and MEP maintenance management software for contractors, FM providers and in-house teams: asset registers, PPM scheduling, SLA tickets, mobile job cards, condition-based maintenance and client reports.',
+    service: 'HVAC and MEP Maintenance Management Software',
+    market: 'commercialMep',
+    breadcrumb: [{ name: 'Commercial HVAC & MEP', path: '/industries/commercial-hvac-mep' }],
     priority: 0.8,
   },
 
@@ -203,20 +215,20 @@ export const ROUTES: RouteSeo[] = [
   },
   {
     path: '/solutions/predictive-maintenance',
-    title: 'Predictive Maintenance Software — Condition Monitoring & AI | LushWare',
+    title: 'Predictive Maintenance Application — Condition Monitoring & AI | LushWare',
     description:
       'Predict equipment failures before they stop production. Condition monitoring, remaining useful life estimates and automatic work orders in SAP PM, Maximo or your CMMS.',
-    service: 'Predictive Maintenance Software',
+    service: 'Predictive Maintenance Application',
     market: 'industrial',
     breadcrumb: [manufacturing],
     priority: 0.8,
   },
   {
-    path: '/solutions/oee-monitoring',
-    title: 'OEE Monitoring Software — Real-Time Production Tracking | LushWare',
+    path: '/solutions/manufacturing-operations-management',
+    title: 'Manufacturing Operations Management (MOM) Software | LushWare',
     description:
-      'Automatic OEE from your machines: live availability, performance and quality, downtime reason codes, micro-stop detection and shift reports across lines and plants.',
-    service: 'OEE Monitoring Software',
+      'Manufacturing operations management software between your ERP and the shop floor: production scheduling, work orders, live OEE and downtime, quality, SPC and batch traceability.',
+    service: 'Manufacturing Operations Management Software',
     market: 'industrial',
     breadcrumb: [manufacturing],
     priority: 0.8,
@@ -232,10 +244,10 @@ export const ROUTES: RouteSeo[] = [
   },
   {
     path: '/solutions/warehouse-management',
-    title: 'Custom Warehouse Management System (WMS) | LushWare',
+    title: 'Warehouse Management Software (WMS), Built Around Your Flow | LushWare',
     description:
       'A WMS built around your warehouse: barcode and RFID receiving, real-time inventory, pick and pack, carrier labels and integration with SAP, Dynamics, NetSuite or Odoo.',
-    service: 'Warehouse Management System Development',
+    service: 'Warehouse Management Software',
     market: 'industrial',
     breadcrumb: [logistics],
     priority: 0.8,
@@ -253,10 +265,10 @@ export const ROUTES: RouteSeo[] = [
   },
   {
     path: '/solutions/travel-agency-software',
-    title: 'Travel Agency Software — Quotes, Bookings & Travel CRM | LushWare',
+    title: 'Travel Agency Operations Management Software — Quotes & Bookings | LushWare',
     description:
       'Travel agency software for agencies and tour operators in Europe, Asia Pacific, the Middle East and South Asia: itinerary quotes, bookings, supplier contracts, payments, B2B agent portals and travel CRM.',
-    service: 'Travel Agency Software',
+    service: 'Travel Agency Operations Management Software',
     market: 'tourism',
     breadcrumb: [tourism],
     priority: 0.8,

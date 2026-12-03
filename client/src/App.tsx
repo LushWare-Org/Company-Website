@@ -41,7 +41,8 @@ import Construction from './pages/solutions/Construction'
 import GrowingBusinesses from './pages/solutions/GrowingBusinesses'
 import TravelAgencySoftware from './pages/solutions/TravelAgencySoftware'
 import PredictiveMaintenance from './pages/solutions/PredictiveMaintenance'
-import OEEMonitoring from './pages/solutions/OEEMonitoring'
+import ManufacturingOperations from './pages/solutions/ManufacturingOperations'
+import MaintenanceManagement from './pages/solutions/MaintenanceManagement'
 import WarehouseManagement from './pages/solutions/WarehouseManagement'
 import CustomSoftwareDevelopment from './pages/CustomSoftwareDevelopment'
 import NotFoundPage from './pages/NotFoundPage'
@@ -165,7 +166,9 @@ function App() {
           <Route path="/industries/construction" element={<Construction />} />
           <Route path="/industries/growing-businesses" element={<GrowingBusinesses />} />
           <Route path="/solutions/predictive-maintenance" element={<PredictiveMaintenance />} />
-          <Route path="/solutions/oee-monitoring" element={<OEEMonitoring />} />
+          <Route path="/solutions/oee-monitoring" element={<Navigate to="/solutions/manufacturing-operations-management" replace />} />
+          <Route path="/solutions/manufacturing-operations-management" element={<ManufacturingOperations />} />
+          <Route path="/solutions/hvac-mep-maintenance-management" element={<MaintenanceManagement />} />
           <Route path="/solutions/warehouse-management" element={<WarehouseManagement />} />
           <Route path="/custom-software-development" element={<CustomSoftwareDevelopment />} />
           <Route path="/solutions/ai-crm-optimization" element={<AICRMOptimization />} />

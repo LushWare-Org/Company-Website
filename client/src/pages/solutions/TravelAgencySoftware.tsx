@@ -1,9 +1,10 @@
+import SolutionBlueprint from "@/components/SolutionBlueprint";
 import IndustryLanding, { type LandingContent } from "@/components/IndustryLanding";
 import { travelAgencyOutline } from "@/data/outlines/tourism";
 
 const content: LandingContent = {
-  eyebrow: "Travel Agency Software",
-  title: { lead: "Travel Agency", highlight: "Software", tail: "From Inquiry to Trip." },
+  eyebrow: "Travel Agency Operations Management",
+  title: { lead: "Travel Agency", highlight: "Operations Management", tail: "Software, From Inquiry to Trip." },
   intro:
     "Quotes, itineraries, bookings, supplier contracts, payments and follow-ups in one system for travel agencies and tour operators across Europe, Asia Pacific, the Middle East and South Asia.",
   tags: ["Automatic Quotations", "Itinerary Builder", "Booking Management", "B2B Agent Portal", "Travel CRM"],
@@ -50,6 +51,7 @@ const content: LandingContent = {
     text: "Running a guest house, speedboat operation or travel agency in the Maldives?",
     links: [{ label: "LushWare Maldives", to: "https://mv.lushware.net" }],
   },
+  afterCapabilities: <SolutionBlueprint solution="travel" className="block max-w-7xl mx-auto px-6 mb-20 md:mb-28" />,
   outline: travelAgencyOutline,
 };
 

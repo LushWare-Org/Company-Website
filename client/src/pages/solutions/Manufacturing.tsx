@@ -737,7 +737,7 @@ const Chain: React.FC<{ steps: string[]; dark?: boolean }> = ({ steps, dark }) =
               text: "Start with one high-value use case:",
               links: [
                 { label: "Predictive maintenance", to: "/solutions/predictive-maintenance" },
-                { label: "OEE monitoring", to: "/solutions/oee-monitoring" },
+                { label: "Manufacturing operations management", to: "/solutions/manufacturing-operations-management" },
               ],
             }}
           />

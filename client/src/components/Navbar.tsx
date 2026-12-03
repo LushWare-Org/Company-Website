@@ -351,34 +351,40 @@ const menus: Record<MenuKey, MegaMenu> = {
   solutions: {
     groups: [
       {
-        label: "Popular Solutions",
+        label: "Solutions",
         items: [
           {
-            name: "HVAC / MEP Service Software",
+            name: "HVAC / MEP Field Service Management Software",
             to: "/solutions/hvac-mep-service-software",
-            desc: "Dispatch, maintenance agreements and building twins.",
+            desc: "Scheduling, dispatch, quotes, invoicing and service agreements.",
+            icon: icons.wrench,
+          },
+          {
+            name: "HVAC / MEP Maintenance Management Software",
+            to: "/solutions/hvac-mep-maintenance-management",
+            desc: "Asset registers, PPM, SLA tickets and client reports.",
             icon: icons.wind,
           },
           {
-            name: "Predictive Maintenance",
+            name: "Predictive Maintenance Application",
             to: "/solutions/predictive-maintenance",
             desc: "Condition monitoring and failure prediction.",
             icon: icons.optimize,
           },
           {
-            name: "OEE Monitoring",
-            to: "/solutions/oee-monitoring",
-            desc: "Real-time availability, performance and quality.",
+            name: "Manufacturing Operations Management Software",
+            to: "/solutions/manufacturing-operations-management",
+            desc: "Scheduling, live OEE, quality and traceability.",
             icon: icons.gauge,
           },
           {
-            name: "Warehouse Management",
+            name: "Warehouse Management Software",
             to: "/solutions/warehouse-management",
-            desc: "Inventory, pick and pack, and shipping.",
+            desc: "Receiving, picking, packing and shipping.",
             icon: icons.warehouse,
           },
           {
-            name: "Travel Agency Software",
+            name: "Travel Agency Operations Management Software",
             to: "/solutions/travel-agency-software",
             desc: "Quotes, bookings, suppliers and travel CRM.",
             icon: icons.globe,

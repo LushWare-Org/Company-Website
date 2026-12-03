@@ -89,7 +89,7 @@ export const manufacturingOutline: PageOutline = {
   },
   related: [
     '/solutions/predictive-maintenance',
-    '/solutions/oee-monitoring',
+    '/solutions/manufacturing-operations-management',
     '/solutions/iot-product-development',
     '/solutions/ai-process-optimization',
     '/industries/logistics-supply-chain',
@@ -203,7 +203,7 @@ export const predictiveMaintenanceOutline: PageOutline = {
   },
   related: [
     '/industries/manufacturing',
-    '/solutions/oee-monitoring',
+    '/solutions/manufacturing-operations-management',
     '/industries/commercial-hvac-mep',
     '/solutions/iot-product-development',
   ],
@@ -231,59 +231,73 @@ export const predictiveMaintenanceOutline: PageOutline = {
     heading: 'Stop the next breakdown before it happens',
     text: 'Name your most critical assets and we will scope a predictive maintenance pilot around them.',
   },
-  inquiry: { topic: 'Predictive Maintenance', industry: 'Manufacturing' },
+  inquiry: { topic: 'Predictive Maintenance Application', industry: 'Manufacturing' },
 }
 
-export const oeeOutline: PageOutline = {
-  path: '/solutions/oee-monitoring',
+export const momOutline: PageOutline = {
+  path: '/solutions/manufacturing-operations-management',
   market: 'industrial',
-  product: 'OEE monitoring software',
-  whoFor: 'Built for production and continuous-improvement teams in manufacturing plants worldwide, from one line to many sites.',
+  product: 'manufacturing operations management software',
+  whoFor: 'Built for plant managers, production planners and continuous-improvement teams in manufacturing plants worldwide, from one line to many sites.',
   problems: {
     heading: 'What production managers tell us',
-    intro: 'Continuous-improvement leads and production managers describe the same measurement problems.',
+    intro: 'Plant, planning and continuous-improvement leads describe the same gaps between the ERP and the shop floor.',
     items: [
+      { quote: 'The schedule is out of date by mid-morning.', detail: 'Plans are built in spreadsheets from ERP orders and break with the first breakdown, rush order or missing material.' },
       { quote: 'Our OEE is a spreadsheet nobody believes.', detail: 'Numbers are typed in at the end of the shift and argued about in every meeting.' },
-      { quote: 'Micro-stops eat the shift and never get logged.', detail: 'Short stops and slow cycles are invisible in manual logs, yet they add up to hours.' },
-      { quote: 'Downtime reasons are guessed afterwards.', detail: 'By the time anyone asks, the operator has forgotten why the machine stopped.' },
-      { quote: 'Scrap is counted somewhere else.', detail: 'Quality losses live in a separate system, so OEE overstates real performance.' },
-      { quote: 'We can\'t compare shifts or lines fairly.', detail: 'Each area calculates OEE differently, so benchmarks mean nothing.' },
+      { quote: 'Downtime reasons are guessed afterwards.', detail: 'Micro-stops and slow cycles are invisible in manual logs, and by the time anyone asks, the reason is forgotten.' },
+      { quote: 'We cannot trace a batch in a hurry.', detail: 'Materials, operators, machines and inspection results for a batch sit on paper and in separate systems.' },
+      { quote: 'The ERP never knows what really happened.', detail: 'Completions, scrap and material consumption are keyed in late, so stock and costs are always wrong.' },
       { quote: 'Half our machines have no data connection.', detail: 'Older equipment without PLCs is left out of every report.' },
     ],
   },
   features: {
-    heading: 'Features, in CI language',
-    intro: 'Built around the metrics and routines your continuous-improvement team already runs.',
+    heading: 'Features, in plant language',
+    intro: 'Built around the orders, routings, losses and checks your production team already works with.',
     items: [
-      { term: 'Automatic OEE', feature: 'Availability × performance × quality calculated from machine signals in real time.' },
-      { term: 'Six big losses', feature: 'Breakdowns, setups, small stops, reduced speed, start-up rejects and production rejects classified automatically.' },
-      { term: 'Reason codes on the line', feature: 'Operators pick downtime reasons on a tablet as soon as a stop is detected.' },
-      { term: 'Andon & line boards', feature: 'Large-screen status boards showing live output against target for each line.' },
-      { term: 'Shift reports', feature: 'Output, OEE, top losses and comments sent automatically at shift end.' },
+      { term: 'Production scheduling', feature: 'Finite-capacity scheduling of ERP orders across machines, shifts and changeovers, re-planned when conditions change.' },
+      { term: 'Work orders & shop-floor screens', feature: 'Released work orders with instructions, materials and targets on screens at each workstation.' },
+      { term: 'Automatic OEE', feature: 'Availability × performance × quality calculated from machine signals in real time, with the six big losses classified.' },
+      { term: 'Downtime reason codes', feature: 'Operators pick reasons on a tablet as soon as a stop is detected, so loss analysis is accurate.' },
+      { term: 'Quality & SPC', feature: 'In-process inspections, SPC charts and automatic holds when results go out of limits.' },
+      { term: 'Traceability & genealogy', feature: 'Materials, machines, operators and results recorded per batch or serial number.' },
+      { term: 'ERP integration', feature: 'Orders in, and completions, scrap and consumption out, as they happen.' },
       { term: 'Legacy machine retrofit', feature: 'Sensors and edge gateways capture cycles, run state and power from machines without PLCs.' },
     ],
   },
   proof: {
     kind: 'demo',
-    heading: 'See automatic OEE on a sample line',
-    intro: 'A walkthrough of live OEE dashboards and operator screens on a sample line with mixed new and legacy machines.',
+    heading: 'See a shift run end to end',
+    intro: 'A walkthrough on a sample line with mixed new and legacy machines, from scheduled order to ERP completion.',
     steps: [
-      'Cycle signals stream from a PLC and a retrofitted legacy press.',
-      'A micro-stop is detected and classified automatically; a longer stop prompts the operator for a reason.',
-      'The six-big-losses chart and live OEE update for the line and the shift.',
-      'The shift report is sent at handover with top losses and actions.',
+      'ERP orders are scheduled across two machines and a changeover is placed automatically.',
+      'The work order is released to the line screen with instructions and targets.',
+      'A micro-stop is classified automatically; a longer stop prompts the operator for a reason.',
+      'An out-of-limit measurement puts the batch on hold and notifies quality.',
+      'At shift end, completions and scrap post to the ERP and the shift report goes out.',
     ],
   },
   related: [
     '/industries/manufacturing',
     '/solutions/predictive-maintenance',
     '/solutions/iot-product-development',
+    '/industries/industrial-hvac-mep',
   ],
   faq: [
     {
-      question: 'What is OEE?',
+      question: 'What is manufacturing operations management (MOM) software?',
       answer:
-        "Overall Equipment Effectiveness (OEE) multiplies availability, performance and quality into one score that shows how much of a machine's planned production time is truly productive.",
+        'It is the software layer between the ERP and the shop floor: scheduling, work orders, production tracking, OEE and downtime, quality and traceability. It shows what is really happening in production and sends the results back to the ERP.',
+    },
+    {
+      question: 'Is this a full MES?',
+      answer:
+        'It covers the core MES functions (scheduling, execution, OEE, quality and traceability) and is built in stages, so you can start with the part that matters most and integrate with an existing MES if you have one.',
+    },
+    {
+      question: 'Do you still provide OEE monitoring?',
+      answer:
+        'Yes. Automatic OEE, downtime reason codes and shift reports are a module of manufacturing operations management, and many plants start there.',
     },
     {
       question: 'Can you connect older machines without PLCs?',
@@ -291,25 +305,15 @@ export const oeeOutline: PageOutline = {
         'Yes. We retrofit sensors and edge gateways to capture cycles, run states and power draw from legacy equipment, so every machine is measured the same way.',
     },
     {
-      question: 'Is this a full MES?',
-      answer:
-        'It covers the most valuable MES functions — OEE, downtime, work orders and output tracking — without the cost of a full MES. It can integrate with an existing MES or ERP if you have one.',
-    },
-    {
-      question: 'Can operators enter downtime reasons?',
-      answer:
-        'Yes. Operators pick reason codes on a shop-floor tablet when a stop is detected, which makes downtime analysis accurate instead of estimated.',
-    },
-    {
       question: 'Do you support multiple plants in different countries?',
       answer: 'Yes. Dashboards roll up across sites with multi-language, multi-unit and role-based access for plant and group management.',
     },
   ],
   cta: {
-    heading: 'See where your capacity really goes',
-    text: 'Pick one line and we will show you live OEE and downtime on it, with the machines you already have.',
+    heading: 'Connect your plan to what really happens on the floor',
+    text: 'Pick one line and we will show you scheduling, live OEE and traceability on it, with the machines you already have.',
   },
-  inquiry: { topic: 'OEE Monitoring', industry: 'Manufacturing' },
+  inquiry: { topic: 'Manufacturing Operations Management', industry: 'Manufacturing' },
 }
 
 export const logisticsOutline: PageOutline = {
@@ -509,5 +513,5 @@ export const warehouseOutline: PageOutline = {
     heading: 'Make every pick right the first time',
     text: 'Send us your warehouse layout and order profile and we will show you how a WMS built around them would run.',
   },
-  inquiry: { topic: 'Warehouse Management System', industry: 'Logistics & Supply Chain' },
+  inquiry: { topic: 'Warehouse Management Software', industry: 'Logistics & Supply Chain' },
 }

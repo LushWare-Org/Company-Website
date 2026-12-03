@@ -1,9 +1,10 @@
+import SolutionBlueprint from "@/components/SolutionBlueprint";
 import IndustryLanding, { type LandingContent } from "@/components/IndustryLanding";
 import { predictiveMaintenanceOutline } from "@/data/outlines/industrial";
 
 const content: LandingContent = {
-  eyebrow: "Predictive Maintenance",
-  title: { lead: "Predictive Maintenance", highlight: "Software", tail: "That Prevents Downtime." },
+  eyebrow: "Predictive Maintenance Application",
+  title: { lead: "Predictive Maintenance", highlight: "Application", tail: "That Prevents Downtime." },
   intro:
     "Condition monitoring and AI failure prediction for production lines, utilities and critical assets — using your machine data, IoT sensors and maintenance history to fix equipment before it stops.",
   tags: ["Condition Monitoring", "Failure Prediction", "Remaining Useful Life", "CMMS Integration", "IoT Sensors"],
@@ -46,6 +47,7 @@ const content: LandingContent = {
       },
     ],
   },
+  afterCapabilities: <SolutionBlueprint solution="predictive" className="block max-w-7xl mx-auto px-6 mb-20 md:mb-28" />,
   outline: predictiveMaintenanceOutline,
 };
 

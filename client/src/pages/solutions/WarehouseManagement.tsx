@@ -1,9 +1,10 @@
+import SolutionBlueprint from "@/components/SolutionBlueprint";
 import IndustryLanding, { type LandingContent } from "@/components/IndustryLanding";
 import { warehouseOutline } from "@/data/outlines/industrial";
 
 const content: LandingContent = {
-  eyebrow: "Warehouse Management",
-  title: { lead: "Custom Warehouse", highlight: "Management System", tail: "(WMS) Built Around Your Flow." },
+  eyebrow: "Warehouse Management Software",
+  title: { lead: "Warehouse Management", highlight: "Software", tail: "(WMS) Built Around Your Flow." },
   intro:
     "Receiving, put-away, picking, packing and shipping with real-time stock accuracy — a custom WMS that fits your warehouse layout, carriers and ERP instead of the other way round.",
   tags: ["Inventory Accuracy", "Barcode & RFID", "Pick & Pack", "Multi-Warehouse", "ERP & Carrier Integration"],
@@ -46,6 +47,7 @@ const content: LandingContent = {
       },
     ],
   },
+  afterCapabilities: <SolutionBlueprint solution="warehouse" className="block max-w-7xl mx-auto px-6 mb-20 md:mb-28" />,
   outline: warehouseOutline,
 };
 

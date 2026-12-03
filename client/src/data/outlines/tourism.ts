@@ -239,5 +239,5 @@ export const travelAgencyOutline: PageOutline = {
     heading: 'Quote in minutes, not hours',
     text: 'Send us a recent inquiry and your supplier rates, and we will show you the quote our system would generate.',
   },
-  inquiry: { topic: 'Travel Agency Software', industry: 'Tourism & Hospitality' },
+  inquiry: { topic: 'Travel Agency Operations Management Software', industry: 'Tourism & Hospitality' },
 }

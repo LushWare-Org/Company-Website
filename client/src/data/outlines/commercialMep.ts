@@ -91,6 +91,7 @@ export const commercialMepOutline: PageOutline = {
     ],
   },
   related: [
+    '/solutions/hvac-mep-maintenance-management',
     '/solutions/hvac-mep-service-software',
     '/solutions/predictive-maintenance',
     '/solutions/iot-product-development',
