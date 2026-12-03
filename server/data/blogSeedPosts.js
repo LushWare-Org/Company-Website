@@ -6,12 +6,15 @@
 // ones from client/src/data/work.ts.
 
 const { img, ul, ol, tasks, table, callout, figure, ext } = require("./blogSeedHelpers");
-// Deep Tech articles come first so they are dated newest when seeded.
+// Newest articles first so they are dated newest when seeded: R&D, newer industries and
+// solutions (blogSeedPostsNew*.js), then Deep Tech.
+const newPosts = [...require("./blogSeedPostsNew1"), ...require("./blogSeedPostsNew2")];
 const deepTechPosts = [...require("./blogSeedPostsDeepTech1"), ...require("./blogSeedPostsDeepTech2")];
 
 const author = { name: "LushWare Team", role: "Software Engineering" };
 
 module.exports = [
+  ...newPosts,
   ...deepTechPosts,
 
   /* ── Trades (US · CA · AU · NZ) ─────────────────────────────────── */
@@ -299,7 +302,7 @@ module.exports = [
       `<p>With live data you can see OEE by shift, product and loss category, and spot a falling trend before it becomes a missed delivery. It also lays the groundwork for <a href="/solutions/predictive-maintenance">predictive maintenance</a>, because the same machine data reveals the patterns that come before a failure.</p>`,
       `<h2>Next steps</h2>`,
       `<p>Now that you know how to calculate OEE, try it by hand for one bottleneck machine over a week. Once the team trusts the definitions, automate the data collection.</p>`,
-      `<p>LushWare builds <a href="/solutions/oee-monitoring">OEE monitoring</a> systems that connect to your existing machines and PLCs, and wider <a href="/industries/manufacturing">manufacturing software</a> for plants that want live production visibility. <a href="/contact">Get in touch</a> to talk about your line.</p>`,
+      `<p>LushWare builds <a href="/solutions/manufacturing-operations-management">manufacturing operations management software</a> with automatic OEE that connects to your existing machines and PLCs, and wider <a href="/industries/manufacturing">manufacturing software</a> for plants that want live production visibility. <a href="/contact">Get in touch</a> to talk about your line.</p>`,
     ].join(""),
   },
 
