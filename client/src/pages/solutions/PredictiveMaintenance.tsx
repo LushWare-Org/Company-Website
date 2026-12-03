@@ -3,8 +3,8 @@ import IndustryLanding, { type LandingContent } from "@/components/IndustryLandi
 import { predictiveMaintenanceOutline } from "@/data/outlines/industrial";
 
 const content: LandingContent = {
-  eyebrow: "Predictive Maintenance Application",
-  title: { lead: "Predictive Maintenance", highlight: "Application", tail: "That Prevents Downtime." },
+  eyebrow: "Predictive Maintenance Monitor Application",
+  title: { lead: "Predictive Maintenance", highlight: "Monitor Application", tail: "That Prevents Downtime." },
   intro:
     "Condition monitoring and AI failure prediction for production lines, utilities and critical assets — using your machine data, IoT sensors and maintenance history to fix equipment before it stops.",
   tags: ["Condition Monitoring", "Failure Prediction", "Remaining Useful Life", "CMMS Integration", "IoT Sensors"],

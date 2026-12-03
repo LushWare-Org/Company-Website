@@ -231,7 +231,7 @@ export const predictiveMaintenanceOutline: PageOutline = {
     heading: 'Stop the next breakdown before it happens',
     text: 'Name your most critical assets and we will scope a predictive maintenance pilot around them.',
   },
-  inquiry: { topic: 'Predictive Maintenance Application', industry: 'Manufacturing' },
+  inquiry: { topic: 'Predictive Maintenance Monitor Application', industry: 'Manufacturing' },
 }
 
 export const momOutline: PageOutline = {

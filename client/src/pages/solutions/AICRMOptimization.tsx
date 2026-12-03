@@ -104,7 +104,23 @@ const afterCapabilities = (
     {/* ── MODULE COMPARISON ────────────────────── */}
     <div className="max-w-7xl mx-auto px-6 mb-20 md:mb-28">
       <SectionHeading badge="Compare the Modules" lead="Three modules," highlight="three ways to grow." />
-      <div className="overflow-x-auto border border-slate-200">
+      {/* Phones: one card per module. Tablet and up: the comparison table. */}
+      <div className="md:hidden space-y-4">
+        {comparison.modules.map((m, mi) => (
+          <div key={m} className="border border-slate-200">
+            <h3 className="px-5 py-4 bg-slate-50 font-semibold text-slate-900">{m}</h3>
+            <dl>
+              {comparison.rows.map((r) => (
+                <div key={r.label} className="grid grid-cols-[7.5rem_1fr] gap-3 px-5 py-3 border-t border-slate-200 text-sm">
+                  <dt className="font-semibold text-emerald-700">{r.label}</dt>
+                  <dd className="text-slate-600">{r.values[mi]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <div className="hidden md:block overflow-x-auto border border-slate-200">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="bg-slate-50">

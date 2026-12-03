@@ -215,10 +215,10 @@ export const ROUTES: RouteSeo[] = [
   },
   {
     path: '/solutions/predictive-maintenance',
-    title: 'Predictive Maintenance Application — Condition Monitoring & AI | LushWare',
+    title: 'Predictive Maintenance Monitor Application | LushWare',
     description:
       'Predict equipment failures before they stop production. Condition monitoring, remaining useful life estimates and automatic work orders in SAP PM, Maximo or your CMMS.',
-    service: 'Predictive Maintenance Application',
+    service: 'Predictive Maintenance Monitor Application',
     market: 'industrial',
     breadcrumb: [manufacturing],
     priority: 0.8,

@@ -9,7 +9,7 @@ export const PAGE_LINKS = {
   '/industries/construction': { name: 'Construction Management Software', desc: 'Job costing, variations, site diaries, subcontractors and handover in one system.' },
   '/industries/growing-businesses': { name: 'Software for Growing Businesses', desc: 'Business systems, CRM, AI agents and apps for small and mid-sized businesses.' },
   '/industries/manufacturing': { name: 'Manufacturing Software', desc: 'Live production monitoring, quality intelligence and digital twins for plants.' },
-  '/solutions/predictive-maintenance': { name: 'Predictive Maintenance Application', desc: 'Condition monitoring and failure prediction for critical equipment.' },
+  '/solutions/predictive-maintenance': { name: 'Predictive Maintenance Monitor Application', desc: 'Condition monitoring and failure prediction for critical equipment.' },
   '/solutions/manufacturing-operations-management': { name: 'Manufacturing Operations Management Software', desc: 'Scheduling, work orders, live OEE, quality and traceability between the ERP and the shop floor.' },
   '/solutions/hvac-mep-maintenance-management': { name: 'HVAC / MEP Maintenance Management Software', desc: 'Asset registers, PPM, SLA tickets, mobile job cards and client reports for building services.' },
   '/industries/logistics-supply-chain': { name: 'Logistics & Supply Chain Software', desc: 'Visibility, demand forecasting and route optimization across your network.' },

@@ -269,7 +269,7 @@ export default function CaseStudyPage({ slug }: { slug: CaseStudySlug }) {
       {/* ── TECHNOLOGIES & PROJECT LINK ──────────── */}
       <section aria-labelledby="cs-tech" className={section}>
         <div className="grid lg:grid-cols-2 border border-slate-200">
-          <div className="p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-slate-200">
+          <div className="min-w-0 p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-slate-200">
             <h2 id="cs-tech" className="text-[12px] font-bold text-emerald-700 uppercase tracking-[0.2em] mb-6">Technologies used</h2>
             <ul className="flex flex-wrap gap-2 mb-5">
               {cs.technologies.names.map((t) => (
@@ -278,9 +278,9 @@ export default function CaseStudyPage({ slug }: { slug: CaseStudySlug }) {
             </ul>
             <p className="text-sm text-slate-400">{cs.technologies.note}</p>
           </div>
-          <div className="p-8 md:p-12 flex flex-col justify-center">
+          <div className="min-w-0 p-8 md:p-12 flex flex-col justify-center">
             <h2 className="text-[12px] font-bold text-emerald-700 uppercase tracking-[0.2em] mb-4">See it live</h2>
-            <p style={serif} className="text-3xl md:text-4xl text-slate-900 mb-6 break-words">{host}</p>
+            <p style={serif} className="text-2xl sm:text-3xl md:text-4xl text-slate-900 mb-6 [overflow-wrap:anywhere]">{host}</p>
             <a
               href={cs.link}
               target="_blank"

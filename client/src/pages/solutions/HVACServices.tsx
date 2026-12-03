@@ -425,6 +425,8 @@ export default function HVACServices() {
                 className="w-full h-[380px] sm:h-[440px] md:h-[580px] object-cover object-top"
               />
 
+              {/* Below lg the text overlaps the photo: fade the photo behind it so the text stays readable. */}
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/40 lg:hidden" />
               <div className="absolute inset-0 flex items-center">
                 <div className="max-w-7xl w-full mx-auto px-8 sm:px-14">
                   <div className="max-w-xl">
@@ -862,15 +864,15 @@ export default function HVACServices() {
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400 mb-4">
                 Advanced Capabilities
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-0 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-0 mb-8">
                 {capabilityPath.map((c, i) => (
-                  <div key={c} className="flex md:flex-col items-center md:items-start gap-4 md:gap-3 md:pr-4">
-                    <div className="flex items-center md:w-full gap-3">
+                  <div key={c} className="flex lg:flex-col items-center lg:items-start gap-4 lg:gap-3 lg:pr-4">
+                    <div className="flex items-center lg:w-full gap-3">
                       <span className="w-8 h-8 shrink-0 border border-emerald-400 flex items-center justify-center text-xs font-bold text-emerald-300">
                         {i + 1}
                       </span>
                       {i < capabilityPath.length - 1 && (
-                        <div className="hidden md:block h-px flex-1 bg-emerald-700" />
+                        <div className="hidden lg:block h-px flex-1 bg-emerald-700" />
                       )}
                     </div>
                     <span className="hvac-serif text-xl leading-snug">{c}</span>

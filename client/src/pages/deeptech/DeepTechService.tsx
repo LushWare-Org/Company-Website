@@ -55,11 +55,11 @@ function Pipeline({ steps }: { steps: Steps }) {
 
 function Maturity({ steps }: { steps: Steps }) {
   return (
-    <ol className="grid gap-4 md:grid-cols-5 md:items-end">
+    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
       {steps.map((s, i) => (
         <li
           key={s.title}
-          className="border border-white/10 bg-white/[0.03] p-6 flex flex-col justify-end md:min-h-[var(--h)]"
+          className="border border-white/10 bg-white/[0.03] p-6 flex flex-col justify-end lg:min-h-[var(--h)]"
           style={{ "--h": `${200 + i * 60}px` } as CSSProperties}
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--dt-bright)] mb-3">Level {i + 1}</span>
@@ -99,11 +99,11 @@ function Fusion({ steps }: { steps: Steps }) {
 function Spectrum({ steps }: { steps: Steps }) {
   return (
     <div>
-      <div className="hidden md:flex justify-between text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 mb-3">
+      <div className="hidden lg:flex justify-between text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 mb-3">
         <span>Physics-based</span>
         <span>Data-driven</span>
       </div>
-      <div aria-hidden className="hidden md:block relative h-2 rounded-full bg-gradient-to-r from-[var(--dt-bright)] via-emerald-400 to-sky-400 mb-10">
+      <div aria-hidden className="hidden lg:block relative h-2 rounded-full bg-gradient-to-r from-[var(--dt-bright)] via-emerald-400 to-sky-400 mb-10">
         {steps.map((s, i) => (
           <span
             key={s.title}
@@ -112,7 +112,7 @@ function Spectrum({ steps }: { steps: Steps }) {
           />
         ))}
       </div>
-      <ol className="grid gap-4 md:grid-cols-5">
+      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {steps.map((s) => (
           <li key={s.title} className="border-t-2 border-[var(--dt-bright)] bg-white/[0.03] p-6">
             <h3 className="text-lg font-semibold text-white mb-2">{s.title}</h3>

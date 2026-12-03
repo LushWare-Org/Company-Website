@@ -476,7 +476,7 @@ export default function SolutionsPage() {
                           {String(i + 1).padStart(2, "0")}
                         </span>
 
-                        <span className="text-sm md:text-base font-medium tracking-tight truncate">
+                        <span className="text-sm md:text-base font-medium tracking-tight leading-snug lg:truncate">
                           {s.title}
                         </span>
                       </button>

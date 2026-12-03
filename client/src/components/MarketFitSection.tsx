@@ -65,7 +65,7 @@ export default function MarketFitSection({ market, related }: MarketFitSectionPr
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-px bg-emerald-900">
+        <div className="grid lg:grid-cols-3 gap-px bg-emerald-900">
           {columns.map((col) => (
             <div key={col.label} className="bg-[#062c1b] p-8 md:p-10">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400 mb-6">{col.label}</h3>
@@ -82,9 +82,9 @@ export default function MarketFitSection({ market, related }: MarketFitSectionPr
         </div>
 
         {related && (
-          <div className="p-6 md:px-14 md:py-8 border-t border-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-6 md:px-14 md:py-8 border-t border-emerald-900 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <p className="text-emerald-100/80">{related.text}</p>
-            <div className="flex flex-wrap gap-x-8 gap-y-3 shrink-0">
+            <div className="flex flex-wrap gap-x-8 gap-y-3 lg:shrink-0">
               {related.links.map((l) => {
                 const className =
                   "inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.15em] text-emerald-300 hover:text-white transition-colors";

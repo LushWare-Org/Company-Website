@@ -479,7 +479,7 @@ const Chain: React.FC<{ steps: string[]; dark?: boolean }> = ({ steps, dark }) =
             <span className={`text-xs md:text-sm font-mono tabular-nums shrink-0 ${on ? "text-emerald-100" : "text-slate-400"}`}>
               {String(i + 1).padStart(2, "0")}
             </span>
-            <span className="text-sm md:text-base font-medium tracking-tight truncate">
+            <span className="text-sm md:text-base font-medium tracking-tight leading-snug lg:truncate">
               {s.title}
             </span>
           </button>

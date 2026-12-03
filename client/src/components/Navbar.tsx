@@ -366,7 +366,7 @@ const menus: Record<MenuKey, MegaMenu> = {
             icon: icons.wind,
           },
           {
-            name: "Predictive Maintenance Application",
+            name: "Predictive Maintenance Monitor Application",
             to: "/solutions/predictive-maintenance",
             desc: "Condition monitoring and failure prediction.",
             icon: icons.optimize,
